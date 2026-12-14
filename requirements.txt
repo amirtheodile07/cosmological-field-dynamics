@@ -1,0 +1,10 @@
+numpy
+scipy
+matplotlib
+sympy
+pandas
+numba
+pillow
+tqdm
+pytest
+jupyter
