@@ -1,0 +1,11 @@
+test,passed
+Static kink stability,True
+Static energy conservation,True
+Relativistic energy agreement,True
+Relativistic velocity agreement,True
+Collision energy conservation,True
+Static kink topological charge,True
+Moving kink topological charge,True
+Collision topological charge,True
+Finite collision field,True
+Second-order convergence,True

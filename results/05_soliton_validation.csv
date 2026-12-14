@@ -1,0 +1,11 @@
+test,passed
+Kink boundary conditions,True
+Antikink boundary conditions,True
+Kink topological charge,True
+Antikink topological charge,True
+Nonnegative energy density,True
+Gradient-potential energy equality,True
+Analytical tension agreement,True
+Bogomolny saturation,True
+Second-order spatial convergence,True
+Width-mass relation,True
