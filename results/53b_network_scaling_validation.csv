@@ -1,0 +1,9 @@
+test,passed
+All cosmological backgrounds present,True
+All expected configurations present,True
+Positive scale factors,True
+Nonnegative wall densities,True
+Physical density conversion,True
+Physical length conversion,True
+Expected number of fit records,True
+Spectral diagnostic records complete,True
