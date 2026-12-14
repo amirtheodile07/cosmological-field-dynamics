@@ -1,0 +1,11 @@
+test,passed
+Uniform field Laplacian,True
+Vacuum energy,True
+Periodic Laplacian sum,True
+Tachyonic growth benchmark,True
+Second-order spatial convergence,True
+Finite scalar field configurations,True
+Nonnegative energy components,True
+Sampled energy conservation within 1 percent,True
+Valid positive sign fractions,True
+Uniform vacuum wall density,True
