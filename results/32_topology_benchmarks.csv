@@ -1,0 +1,8 @@
+configuration,beta0,beta1,beta2,euler_characteristic,expected_beta0,expected_beta1,expected_beta2,passed
+Disk,1,0,0,1,1,0,0,True
+Annulus,1,1,0,0,1,1,0,True
+Two disks,2,0,0,2,2,0,0,True
+Periodic stripe,1,1,0,0,1,1,0,True
+Full torus,1,2,1,0,1,2,1,True
+Empty domain,0,0,0,0,0,0,0,True
+Wrapped disk,1,0,0,1,1,0,0,True

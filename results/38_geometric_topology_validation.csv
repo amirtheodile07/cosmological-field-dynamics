@@ -1,0 +1,13 @@
+test,passed
+Analytical topology benchmarks,True
+Geometric circle error below 1 percent,True
+Geometric estimator improves circle measurement,True
+Uniform positive field has zero wall length,True
+Uniform negative field has zero wall length,True
+Periodic topology invariant under translation,True
+Complete quench ensemble,True
+All formation events detected,True
+Nonnegative geometric wall densities,True
+Nonnegative Betti numbers,True
+Euler-Poincare consistency,True
+Finite scaling exponents,True
