@@ -1,0 +1,49 @@
+
+COSMOLOGICAL FIELD DYNAMICS
+Numerical Verification Summary
+
+Author: Amir Isaac Theodile
+
+TEMPORAL CONVERGENCE
+--------------------
+Measured order: 2.04511367
+Theoretical order: 2
+
+Maximum normalized energy balance error:
+4.04824537e-04
+
+SPATIAL CONVERGENCE
+--------------------
+Measured order: 2.23983770
+Theoretical order: 2
+
+Maximum normalized energy balance error:
+6.33103547e-06
+
+FINITE-VOLUME EXPERIMENT
+-----------------------
+Completed simulations: 9
+
+Maximum normalized energy balance error:
+1.74857239e-04
+
+Maximum spectral length / box length:
+1.31043483e-01
+
+FINAL VALIDATION
+----------------
+Passed tests: 7/7
+
+Validation success rate:
+100.00%
+
+LIMITATIONS
+-----------
+Classical scalar field.
+Prescribed FLRW backgrounds.
+Planar spatial reduction.
+No gravitational backreaction.
+Finite periodic simulation volume.
+Limited statistical ensemble.
+Smooth-field convergence does not establish
+complete nonlinear defect-network convergence.

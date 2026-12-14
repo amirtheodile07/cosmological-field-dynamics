@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cosmological-field-dynamics"
+version = "0.1.0"
+description = "Numerical investigations of non-equilibrium scalar fields and cosmological topological defects"
+readme = "README.md"
+requires-python = ">=3.10"
+
+authors = [
+    {name = "Amir Isaac Theodile"}
+]
+
+keywords = [
+    "cosmology",
+    "scalar-field-theory",
+    "topological-defects",
+    "computational-physics",
+    "numerical-relativity",
+    "scientific-computing"
+]
+
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pandas",
+    "numba",
+    "scikit-image",
+    "tqdm",
+    "pillow"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "jupyter"
+]
+
+[project.urls]
+Repository = "https://github.com/amirtheodile07/cosmological-field-dynamics"
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v"
+
+[tool.coverage.run]
+source = ["src"]

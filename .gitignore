@@ -4,3 +4,65 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
+
+htmlcov_nojit/
+.coverage
+htmlcov/
+*.egg-info/
+
+htmlcov_nojit/
+.coverage
+htmlcov/
+*.egg-info/
+
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python packaging
+*.egg-info/
+build/
+dist/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+htmlcov_nojit/
+coverage.xml
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE metadata
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+
+# Environment secrets
+.env
+.env.local
+
+# LaTeX compilation artifacts
+*.aux
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz

@@ -1,0 +1,8 @@
+test,passed
+Temporal effective order within 1.7–2.3,True
+Spatial effective order within 1.7–2.5,True
+Temporal energy balance below 1%,True
+Spatial energy balance below 1%,True
+Finite-volume energy balance below 1%,True
+Complete finite-volume ensemble,True
+Uniform vacuum has zero wall density,True
