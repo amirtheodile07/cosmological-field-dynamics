@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+
+message: "If you use this software, please cite it using the following metadata."
+
+title: "Cosmological Field Dynamics"
+
+type: software
+
+authors:
+  - family-names: Theodile
+    given-names: Amir Isaac
+    affiliation: "Binghamton University, State University of New York"
+
+version: 0.1.0
+
+repository-code: "https://github.com/amirtheodile07/cosmological-field-dynamics"
+
+url: "https://github.com/amirtheodile07/cosmological-field-dynamics"
+
+license: MIT
+
+abstract: >
+  An independent reproducible computational physics framework
+  for nonlinear classical scalar field evolution, spontaneous
+  symmetry breaking, topological solitons, non-equilibrium
+  phase transitions, computational topology, statistical
+  ensembles, and defect formation in prescribed cosmological
+  backgrounds.
+
+keywords:
+  - theoretical cosmology
+  - computational cosmology
+  - scalar field theory
+  - classical field theory
+  - spontaneous symmetry breaking
+  - topological defects
+  - domain walls
+  - topological solitons
+  - nonlinear dynamics
+  - computational physics
+  - computational topology
+  - Kibble-Zurek mechanism
+  - numerical methods
+  - scientific computing
