@@ -1,0 +1,12 @@
+test,passed
+All four backgrounds completed,True
+Normalized initial scale factors,True
+Equal initial expansion rates,True
+Minkowski Hubble parameter,True
+Homogeneous ODE benchmark,True
+Linear Hubble damping benchmark,True
+Finite scalar field histories,True
+Nonnegative scalar energy densities,True
+Physical and comoving density consistency,True
+Second-order homogeneous convergence,True
+Sampled cosmological energy balance,True
