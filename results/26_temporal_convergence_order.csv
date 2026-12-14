@@ -1,0 +1,4 @@
+quench_time,measured_order,expected_order,passed
+2.0,1.9973525877539533,2.0,True
+10.0,1.9963621530393159,2.0,True
+40.0,1.9855630558883617,2.0,True

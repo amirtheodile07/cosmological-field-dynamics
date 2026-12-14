@@ -1,0 +1,11 @@
+test,passed
+Correct initial mass,True
+Correct critical mass,True
+Correct final mass,True
+Correct broken-phase vacuum,True
+Complete ensemble,True
+Finite representative field configurations,True
+Valid measured spectral lengths,True
+Nonnegative wall densities,True
+Representative energy-work balance,False
+Finite fitted exponents,True

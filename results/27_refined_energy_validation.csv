@@ -1,0 +1,2 @@
+quench_time,dt,absolute_residual,original_normalized_error,physical_scale_error,passed
+2.0,0.015625,0.030723023228726998,0.018345259272809444,3.000295237180371e-05,True
