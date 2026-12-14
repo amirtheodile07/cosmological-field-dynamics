@@ -1,0 +1,7 @@
+test,passed
+Translation eigenvalue near zero,True
+Internal mode eigenvalue agreement,True
+Internal mode below continuum,True
+Translation eigenfunction overlap,True
+Shape eigenfunction overlap,True
+Complete velocity scan,True
