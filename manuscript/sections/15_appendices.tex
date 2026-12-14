@@ -1,0 +1,415 @@
+
+\section{Derivation of the Cosmological Energy Balance}
+\label{app:energy_balance}
+
+The scalar field energy density
+is
+
+\begin{equation}
+\rho
+=
+\frac{1}{2}\dot{\phi}^2
++
+\frac{1}{2a^2}
+|\nabla\phi|^2
++
+V(\phi).
+\end{equation}
+
+Differentiating with respect
+to cosmic time gives
+
+\begin{align}
+\dot{\rho}
+=
+&\dot{\phi}\ddot{\phi}
++
+a^{-2}
+\nabla\phi\cdot\nabla\dot{\phi}
+\nonumber\\
+&-
+Ha^{-2}|\nabla\phi|^2
++
+V'(\phi)\dot{\phi}.
+\end{align}
+
+The scalar field equation
+implies
+
+\begin{equation}
+\ddot{\phi}+V'(\phi)
+=
+-3H\dot{\phi}
++
+a^{-2}\nabla^2\phi.
+\end{equation}
+
+Substituting gives
+
+\begin{align}
+\dot{\rho}
+=
+&-3H\dot{\phi}^2
+-
+Ha^{-2}|\nabla\phi|^2
+\nonumber\\
+&+
+a^{-2}\dot{\phi}\nabla^2\phi
++
+a^{-2}\nabla\phi\cdot
+\nabla\dot{\phi}.
+\end{align}
+
+Using the vector identity
+
+\begin{align}
+\nabla\cdot
+(\dot{\phi}\nabla\phi)
+=
+&\dot{\phi}\nabla^2\phi
++
+\nabla\dot{\phi}\cdot\nabla\phi,
+\end{align}
+
+the local energy equation becomes
+
+\begin{align}
+\dot{\rho}
+=
+&-3H\dot{\phi}^2
+-
+Ha^{-2}|\nabla\phi|^2
+\nonumber\\
+&+
+a^{-2}
+\nabla\cdot
+(\dot{\phi}\nabla\phi).
+\end{align}
+
+The spatially averaged divergence
+vanishes under periodic
+boundary conditions.
+
+Therefore,
+
+\begin{equation}
+\frac{\dd\bar{\rho}}{\dd t}
+=
+-3H\avg{\dot{\phi}^2}
+-
+Ha^{-2}\avg{|\nabla\phi|^2}.
+\end{equation}
+
+Recognizing the kinetic
+and gradient contributions
+gives
+
+\begin{equation}
+\boxed{
+\frac{\dd\bar{\rho}}{\dd t}
+=
+-6HK-2HG.
+}
+\end{equation}
+
+\section{Discrete Integration by Parts}
+\label{app:discrete_ibp}
+
+For a periodic one-dimensional
+lattice, consider
+
+\begin{equation}
+I=
+\sum_i
+u_i
+\frac{
+v_{i+1}-2v_i+v_{i-1}
+}{
+\dx^2
+}.
+\end{equation}
+
+Periodic index shifting
+allows the expression
+to be rewritten as
+
+\begin{equation}
+I
+=
+-\sum_i
+\frac{
+(u_{i+1}-u_i)
+(v_{i+1}-v_i)
+}{
+\dx^2
+}.
+\end{equation}
+
+The corresponding
+two-dimensional identity is
+
+\begin{equation}
+\boxed{
+\sum_{i,j}
+u_{i,j}
+(\nabla_h^2v)_{i,j}
+=
+-\sum_{i,j}
+\nabla_h^+u_{i,j}
+\cdot
+\nabla_h^+v_{i,j}.
+}
+\end{equation}
+
+Here $\nabla_h^+$ denotes
+the forward-difference
+gradient.
+
+This discrete identity
+explains why the
+forward-difference
+gradient-energy expression
+is compatible with the
+centered finite-difference
+Laplacian.
+
+\section{Kink Stability Operator}
+\label{app:kink_stability}
+
+The normalized static
+kink fluctuation operator
+can be expressed in
+dimensionless coordinates
+as
+
+\begin{equation}
+\mathcal{L}
+=
+-\frac{\dd^2}{\dd y^2}
++
+4-6\operatorname{sech}^2y.
+\end{equation}
+
+Define the differential
+operators
+
+\begin{align}
+A&=\frac{\dd}{\dd y}+2\tanh y,\\
+A^\dagger
+&=
+-\frac{\dd}{\dd y}+2\tanh y.
+\end{align}
+
+Their product gives
+
+\begin{equation}
+\boxed{
+\mathcal{L}=A^\dagger A.
+}
+\end{equation}
+
+For normalizable
+perturbations satisfying
+appropriate boundary
+conditions,
+
+\begin{equation}
+\langle\psi,
+\mathcal{L}\psi\rangle
+=
+\langle A\psi,A\psi\rangle
+\geq0.
+\end{equation}
+
+The continuum fluctuation
+operator is therefore
+nonnegative.
+
+The zero mode satisfies
+
+\begin{equation}
+A\psi_0=0.
+\end{equation}
+
+Thus,
+
+\begin{equation}
+\frac{\dd\psi_0}{\dd y}
+=
+-2\tanh y\,\psi_0,
+\end{equation}
+
+which gives
+
+\begin{equation}
+\psi_0\propto
+\operatorname{sech}^2y.
+\end{equation}
+
+This establishes the
+translation mode and
+provides an independent
+argument for the
+linear stability of
+the static kink.
+
+\section{Periodic Topology}
+\label{app:periodic_topology}
+
+The periodic computational
+lattice represents a
+discretization of the
+two-dimensional torus,
+
+\begin{equation}
+\mathbb{T}^2
+=
+S^1\times S^1.
+\end{equation}
+
+Its homology groups with
+integer coefficients are
+
+\begin{align}
+H_0(\mathbb{T}^2;\mathbb{Z})
+&\cong\mathbb{Z},\\
+H_1(\mathbb{T}^2;\mathbb{Z})
+&\cong\mathbb{Z}^2,\\
+H_2(\mathbb{T}^2;\mathbb{Z})
+&\cong\mathbb{Z}.
+\end{align}
+
+The corresponding Betti
+numbers are
+
+\begin{equation}
+(\beta_0,\beta_1,\beta_2)
+=
+(1,2,1).
+\end{equation}
+
+The Euler characteristic
+is therefore
+
+\begin{equation}
+\chi=1-2+1=0.
+\end{equation}
+
+These relations provide
+a reference benchmark
+for the computational
+topology implementation.
+
+For a proper subset of
+the closed-pixel toroidal
+lattice considered here,
+the absence of a complete
+two-dimensional cycle
+implies $\beta_2=0$.
+
+The first Betti number
+can then be reconstructed
+from
+
+\begin{equation}
+\beta_1=\beta_0-\chi.
+\end{equation}
+
+\section{Numerical Scaling Regression}
+\label{app:regression}
+
+Suppose the numerical
+observable satisfies
+
+\begin{equation}
+Y=AX^p.
+\end{equation}
+
+Define
+
+\begin{equation}
+x_i=\ln X_i,
+\qquad
+y_i=\ln Y_i.
+\end{equation}
+
+The logarithmic model is
+
+\begin{equation}
+y_i=px_i+b,
+\end{equation}
+
+where $b=\ln A$.
+
+The ordinary least-squares
+slope is
+
+\begin{equation}
+p
+=
+\frac{
+\sum_i(x_i-\bar{x})(y_i-\bar{y})
+}{
+\sum_i(x_i-\bar{x})^2
+}.
+\end{equation}
+
+The intercept is
+
+\begin{equation}
+b=\bar{y}-p\bar{x}.
+\end{equation}
+
+The residual variance
+estimator is
+
+\begin{equation}
+s^2
+=
+\frac{
+\sum_i(y_i-px_i-b)^2
+}{
+n-2
+}.
+\end{equation}
+
+The standard error of
+the fitted slope is
+
+\begin{equation}
+\operatorname{SE}(p)
+=
+\sqrt{
+\frac{s^2}{
+\sum_i(x_i-\bar{x})^2
+}
+}.
+\end{equation}
+
+The coefficient of
+determination is
+
+\begin{equation}
+R^2
+=
+1-
+\frac{
+\sum_i(y_i-\widehat{y}_i)^2
+}{
+\sum_i(y_i-\bar{y})^2
+}.
+\end{equation}
+
+These regression
+statistics describe
+the selected finite
+measurement intervals.
+
+They do not account
+automatically for
+systematic numerical
+errors, correlations
+between observations,
+or uncertainty in
+the underlying
+physical model.

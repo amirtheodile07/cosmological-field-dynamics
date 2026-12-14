@@ -1,0 +1,1117 @@
+
+\section{Theoretical Framework}
+\label{sec:theoretical_framework}
+
+% =====================================================
+\subsection{Covariant scalar field action}
+\label{subsec:covariant_action}
+% =====================================================
+
+We consider a classical real scalar field
+$\phi(x^\mu)$ minimally coupled to a prescribed
+spacetime geometry described by the metric
+$g_{\mu\nu}$.
+
+Throughout this work, we adopt natural units,
+$c=\hbar=1$, and the metric signature
+$(-,+,+,+)$.
+
+The covariant action is
+
+\begin{equation}
+S[\phi]
+=
+\int \dd^4x\,\sqrt{-g}
+\left[
+-\frac{1}{2}g^{\mu\nu}
+\partial_\mu\phi\partial_\nu\phi
+-V(\phi)
+\right],
+\label{eq:covariant_action}
+\end{equation}
+
+where
+
+\begin{equation}
+g=\det(g_{\mu\nu})
+\end{equation}
+
+is the determinant of the metric tensor.
+
+The corresponding Lagrangian density is
+
+\begin{equation}
+\mathcal{L}
+=
+-\frac{1}{2}g^{\mu\nu}
+\partial_\mu\phi\partial_\nu\phi
+-V(\phi).
+\end{equation}
+
+The spacetime metric is treated as an externally
+prescribed background. The scalar field evolves
+dynamically, but its stress-energy does not modify
+the background geometry.
+
+This constitutes the test-field approximation
+employed throughout the cosmological simulations.
+
+% =====================================================
+\subsection{Covariant equation of motion}
+\label{subsec:covariant_eom}
+% =====================================================
+
+The field equation follows from the principle
+of stationary action,
+
+\begin{equation}
+\delta S=0.
+\end{equation}
+
+Varying Eq.~\eqref{eq:covariant_action}
+with respect to the scalar field gives
+
+\begin{align}
+\delta S
+=
+\int \dd^4x\,\sqrt{-g}
+\bigg[
+&-g^{\mu\nu}
+\partial_\mu\phi
+\partial_\nu(\delta\phi)
+\nonumber\\
+&-V'(\phi)\delta\phi
+\bigg].
+\end{align}
+
+Integrating the kinetic contribution by parts
+and imposing vanishing boundary variations yields
+
+\begin{equation}
+\delta S
+=
+\int \dd^4x\,\sqrt{-g}
+\left[
+\nabla_\mu\nabla^\mu\phi
+-V'(\phi)
+\right]\delta\phi.
+\end{equation}
+
+Since the variation $\delta\phi$ is arbitrary,
+the covariant equation of motion is
+
+\begin{equation}
+\boxed{
+\Box_g\phi-V'(\phi)=0.
+}
+\label{eq:covariant_kg}
+\end{equation}
+
+The curved-spacetime d'Alembertian is defined by
+
+\begin{equation}
+\Box_g\phi
+=
+\frac{1}{\sqrt{-g}}
+\partial_\mu
+\left(
+\sqrt{-g}g^{\mu\nu}
+\partial_\nu\phi
+\right).
+\end{equation}
+
+Equation~\eqref{eq:covariant_kg} constitutes
+the nonlinear Klein--Gordon equation for a
+minimally coupled classical scalar field.
+
+% =====================================================
+\subsection{Scalar potential and vacuum structure}
+\label{subsec:scalar_potential}
+% =====================================================
+
+The primary model investigated in this work
+is the quartic double-well potential,
+
+\begin{equation}
+\boxed{
+V(\phi)
+=
+\frac{\lambda}{4}
+(\phi^2-v^2)^2.
+}
+\label{eq:quartic_potential}
+\end{equation}
+
+Here $\lambda>0$ denotes the self-interaction
+coupling, while $v>0$ determines the vacuum
+field magnitude.
+
+The potential is invariant under the
+discrete transformation
+
+\begin{equation}
+\phi\longrightarrow-\phi,
+\end{equation}
+
+corresponding to a $\mathbb{Z}_2$ symmetry.
+
+The first derivative is
+
+\begin{equation}
+V'(\phi)
+=
+\lambda\phi(\phi^2-v^2),
+\label{eq:potential_gradient}
+\end{equation}
+
+and the second derivative is
+
+\begin{equation}
+V''(\phi)
+=
+\lambda(3\phi^2-v^2).
+\label{eq:potential_hessian}
+\end{equation}
+
+The stationary configurations satisfy
+
+\begin{equation}
+V'(\phi)=0,
+\end{equation}
+
+giving
+
+\begin{equation}
+\phi=0,
+\qquad
+\phi=\pm v.
+\end{equation}
+
+Evaluating the curvature at these
+stationary configurations gives
+
+\begin{align}
+V''(0)&=-\lambda v^2,\\
+V''(\pm v)&=2\lambda v^2.
+\end{align}
+
+The symmetric configuration $\phi=0$ is
+therefore unstable, whereas $\phi=\pm v$
+are degenerate stable minima.
+
+The vacuum manifold is
+
+\begin{equation}
+\mathcal{M}=\{-v,+v\}.
+\end{equation}
+
+Its disconnected structure permits
+the formation of domain walls
+interpolating between distinct vacua
+\cite{Kibble1976,Vachaspati2006,
+VilenkinShellard1994}.
+
+The potential barrier separating
+the two vacua is
+
+\begin{equation}
+\boxed{
+\Delta V
+=
+V(0)-V(\pm v)
+=
+\frac{\lambda v^4}{4}.
+}
+\label{eq:potential_barrier}
+\end{equation}
+
+Figure~\ref{fig:double_well} illustrates
+the normalized scalar potential and
+its symmetry-breaking vacuum structure.
+
+% =====================================================
+\subsection{Linear perturbations and vacuum mass}
+\label{subsec:vacuum_mass}
+% =====================================================
+
+Consider a small perturbation about
+either stable vacuum,
+
+\begin{equation}
+\phi(x)=\phi_{\mathrm{vac}}+\eta(x),
+\end{equation}
+
+where
+
+\begin{equation}
+\phi_{\mathrm{vac}}=\pm v,
+\qquad
+|\eta|\ll v.
+\end{equation}
+
+Expanding the potential about the vacuum gives
+
+\begin{equation}
+V(\phi_{\mathrm{vac}}+\eta)
+=
+\frac{1}{2}
+V''(\phi_{\mathrm{vac}})\eta^2
++
+\mathcal{O}(\eta^3).
+\end{equation}
+
+The squared mass of small scalar excitations is
+
+\begin{equation}
+m_\phi^2
+=
+V''(\phi_{\mathrm{vac}})
+=
+2\lambda v^2.
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+\boxed{
+m_\phi=\sqrt{2\lambda}\,v.
+}
+\label{eq:vacuum_mass}
+\end{equation}
+
+In Minkowski spacetime, small perturbations obey
+
+\begin{equation}
+\ddot{\eta}
+-\nabla^2\eta
++m_\phi^2\eta=0.
+\end{equation}
+
+Using the plane-wave ansatz
+
+\begin{equation}
+\eta
+\propto
+\exp\left[
+\ii(\bm{k}\cdot\bm{x}-\omega t)
+\right],
+\end{equation}
+
+we obtain the dispersion relation
+
+\begin{equation}
+\boxed{
+\omega^2=k^2+m_\phi^2.
+}
+\end{equation}
+
+% =====================================================
+\subsection{Instability of the symmetric configuration}
+\label{subsec:instability}
+% =====================================================
+
+Small perturbations around the symmetric
+configuration experience negative potential
+curvature,
+
+\begin{equation}
+V''(0)=-\lambda v^2.
+\end{equation}
+
+Linearizing the field equation around
+$\phi=0$ in Minkowski spacetime gives
+
+\begin{equation}
+\ddot{\phi}
+-\nabla^2\phi
+-\lambda v^2\phi=0.
+\end{equation}
+
+For a Fourier mode,
+
+\begin{equation}
+\phi(\bm{x},t)
+=
+\phi_{\bm{k}}(t)
+\ee^{\ii\bm{k}\cdot\bm{x}},
+\end{equation}
+
+the corresponding evolution equation is
+
+\begin{equation}
+\ddot{\phi}_{\bm{k}}
++
+(k^2-\lambda v^2)
+\phi_{\bm{k}}=0.
+\end{equation}
+
+Modes satisfying
+
+\begin{equation}
+k^2<\lambda v^2
+\end{equation}
+
+possess exponentially growing solutions,
+
+\begin{equation}
+\phi_{\bm{k}}(t)
+\propto
+\exp(\gamma_k t),
+\end{equation}
+
+where
+
+\begin{equation}
+\boxed{
+\gamma_k
+=
+\sqrt{\lambda v^2-k^2}.
+}
+\label{eq:instability_growth}
+\end{equation}
+
+This instability amplifies initially small
+field fluctuations and drives different
+spatial regions toward the degenerate
+vacuum configurations.
+
+Once field amplitudes approach the
+vacuum scale, the linear approximation
+breaks down and nonlinear numerical
+evolution becomes necessary.
+
+% =====================================================
+\subsection{Scalar field evolution in FLRW spacetime}
+\label{subsec:flrw_evolution}
+% =====================================================
+
+The cosmological simulations employ a
+spatially flat Friedmann--Lemaitre--
+Robertson--Walker (FLRW) background,
+
+\begin{equation}
+\dd s^2
+=
+-\dd t^2
++
+a^2(t)\delta_{ij}\dd x^i\dd x^j,
+\label{eq:flrw_metric}
+\end{equation}
+
+where $a(t)$ is the cosmological scale
+factor and $\bm{x}$ denotes comoving
+spatial coordinates \cite{Ryden2017}.
+
+The Hubble parameter is
+
+\begin{equation}
+H(t)=\frac{\dot{a}(t)}{a(t)}.
+\end{equation}
+
+The metric and inverse metric are
+
+\begin{align}
+g_{\mu\nu}
+&=
+\operatorname{diag}(-1,a^2,a^2,a^2),\\
+g^{\mu\nu}
+&=
+\operatorname{diag}(-1,a^{-2},a^{-2},a^{-2}).
+\end{align}
+
+The determinant is
+
+\begin{equation}
+g=-a^6,
+\qquad
+\sqrt{-g}=a^3.
+\end{equation}
+
+Substituting these expressions into
+the covariant action yields
+
+\begin{equation}
+S=
+\int \dd t\,\dd^3x\,a^3
+\left[
+\frac{1}{2}\dot{\phi}^2
+-\frac{1}{2a^2}|\nabla\phi|^2
+-V(\phi)
+\right].
+\label{eq:flrw_action}
+\end{equation}
+
+The Euler--Lagrange equation becomes
+
+\begin{equation}
+\frac{\partial}{\partial t}
+(a^3\dot{\phi})
+-a\nabla^2\phi
++a^3V'(\phi)=0.
+\end{equation}
+
+Expanding the time derivative and dividing
+by $a^3$ gives
+
+\begin{equation}
+\boxed{
+\ddot{\phi}
++3H\dot{\phi}
+-\frac{\nabla^2\phi}{a^2}
++V'(\phi)=0.
+}
+\label{eq:flrw_kg}
+\end{equation}
+
+For the quartic double-well potential,
+
+\begin{equation}
+\boxed{
+\ddot{\phi}
++3H\dot{\phi}
+-\frac{\nabla^2\phi}{a^2}
++\lambda\phi(\phi^2-v^2)=0.
+}
+\label{eq:quartic_flrw}
+\end{equation}
+
+Equation~\eqref{eq:quartic_flrw}
+is the principal evolution equation
+underlying the cosmological simulations.
+
+The contribution $3H\dot{\phi}$
+represents Hubble damping.
+
+The factor $a^{-2}$ relates comoving
+spatial gradients to their physical
+counterparts.
+
+In the Minkowski limit,
+
+\begin{equation}
+a(t)=1,
+\qquad
+H(t)=0,
+\end{equation}
+
+the field equation reduces to
+
+\begin{equation}
+\ddot{\phi}
+-\nabla^2\phi
++\lambda\phi(\phi^2-v^2)=0.
+\end{equation}
+
+% =====================================================
+\subsection{Prescribed cosmological backgrounds}
+\label{subsec:backgrounds}
+% =====================================================
+
+Four background histories are considered:
+Minkowski spacetime, radiation-dominated
+expansion, matter-dominated expansion,
+and de Sitter expansion.
+
+For the expanding models, the scale
+factor is normalized according to
+
+\begin{equation}
+a(0)=1,
+\qquad
+H(0)=H_0.
+\end{equation}
+
+\subsubsection{Minkowski background}
+
+The nonexpanding reference model is
+
+\begin{equation}
+a_{\mathrm{M}}(t)=1,
+\qquad
+H_{\mathrm{M}}(t)=0.
+\end{equation}
+
+This provides a baseline for separating
+intrinsic field dynamics from effects
+associated with cosmological expansion.
+
+\subsubsection{Radiation-dominated background}
+
+For radiation-dominated expansion,
+
+\begin{equation}
+a_{\mathrm{r}}(t)
+=
+(1+2H_0t)^{1/2},
+\label{eq:radiation_scale}
+\end{equation}
+
+with Hubble parameter
+
+\begin{equation}
+H_{\mathrm{r}}(t)
+=
+\frac{H_0}{1+2H_0t}.
+\end{equation}
+
+\subsubsection{Matter-dominated background}
+
+For pressureless matter domination,
+
+\begin{equation}
+a_{\mathrm{m}}(t)
+=
+\left(
+1+\frac{3}{2}H_0t
+\right)^{2/3},
+\label{eq:matter_scale}
+\end{equation}
+
+and
+
+\begin{equation}
+H_{\mathrm{m}}(t)
+=
+\frac{H_0}
+{1+\frac{3}{2}H_0t}.
+\end{equation}
+
+\subsubsection{de Sitter background}
+
+The de Sitter background satisfies
+
+\begin{equation}
+a_{\mathrm{dS}}(t)
+=
+\exp(H_0t),
+\label{eq:desitter_scale}
+\end{equation}
+
+and
+
+\begin{equation}
+H_{\mathrm{dS}}(t)=H_0.
+\end{equation}
+
+These prescribed histories represent
+idealized cosmological environments,
+rather than a complete self-consistent
+description of the early universe.
+
+% =====================================================
+\subsection{Canonical momentum formulation}
+\label{subsec:canonical_momentum}
+% =====================================================
+
+For numerical integration, the
+second-order field equation is
+reformulated as a coupled first-order
+system.
+
+The comoving Lagrangian density is
+
+\begin{equation}
+\mathcal{L}_{\mathrm{com}}
+=
+a^3
+\left[
+\frac{1}{2}\dot{\phi}^2
+-\frac{1}{2a^2}|\nabla\phi|^2
+-V(\phi)
+\right].
+\end{equation}
+
+The canonical momentum is defined by
+
+\begin{equation}
+P=
+\frac{\partial\mathcal{L}_{\mathrm{com}}}
+{\partial\dot{\phi}},
+\end{equation}
+
+which gives
+
+\begin{equation}
+\boxed{
+P=a^3\dot{\phi}.
+}
+\label{eq:canonical_momentum}
+\end{equation}
+
+The field velocity becomes
+
+\begin{equation}
+\boxed{
+\dot{\phi}=\frac{P}{a^3}.
+}
+\label{eq:canonical_velocity}
+\end{equation}
+
+Differentiating the canonical momentum,
+
+\begin{equation}
+\dot{P}
+=
+a^3\ddot{\phi}
++
+3Ha^3\dot{\phi}.
+\end{equation}
+
+Using the cosmological field equation,
+
+\begin{equation}
+\boxed{
+\dot{P}
+=
+a\nabla^2\phi-a^3V'(\phi).
+}
+\label{eq:canonical_force}
+\end{equation}
+
+The coupled evolution system is therefore
+
+\begin{align}
+\dot{\phi}
+&=a^{-3}P,\\
+\dot{P}
+&=
+a\nabla^2\phi
+-a^3\lambda\phi(\phi^2-v^2).
+\end{align}
+
+The comoving Hamiltonian density is
+
+\begin{equation}
+\mathcal{H}
+=
+P\dot{\phi}
+-\mathcal{L}_{\mathrm{com}},
+\end{equation}
+
+which evaluates to
+
+\begin{equation}
+\boxed{
+\mathcal{H}
+=
+\frac{P^2}{2a^3}
++
+\frac{a}{2}|\nabla\phi|^2
++
+a^3V(\phi).
+}
+\label{eq:hamiltonian_density}
+\end{equation}
+
+Because the scale factor depends explicitly
+on time, the Hamiltonian is generally not
+conserved in expanding spacetimes.
+
+The canonical system forms the basis
+of the numerical integration scheme
+developed in Sec.~\ref{sec:numerical_methods}.
+
+% =====================================================
+\subsection{Stress-energy tensor}
+\label{subsec:stress_energy}
+% =====================================================
+
+The stress-energy tensor follows from
+variation of the matter action with
+respect to the inverse metric,
+
+\begin{equation}
+T_{\mu\nu}
+=
+-\frac{2}{\sqrt{-g}}
+\frac{\delta S}{\delta g^{\mu\nu}}.
+\end{equation}
+
+For the minimally coupled scalar field,
+
+\begin{align}
+T_{\mu\nu}
+=
+&\partial_\mu\phi\partial_\nu\phi
+\nonumber\\
+&-
+g_{\mu\nu}
+\left[
+\frac{1}{2}g^{\alpha\beta}
+\partial_\alpha\phi\partial_\beta\phi
++
+V(\phi)
+\right].
+\label{eq:stress_energy}
+\end{align}
+
+The local physical energy density is
+
+\begin{equation}
+\boxed{
+\rho_\phi
+=
+\frac{1}{2}\dot{\phi}^2
++
+\frac{1}{2a^2}|\nabla\phi|^2
++
+V(\phi).
+}
+\label{eq:local_energy}
+\end{equation}
+
+We introduce the spatially averaged
+kinetic, gradient, and potential
+energy densities,
+
+\begin{align}
+K&=\frac{1}{2}\avg{\dot{\phi}^2},\\
+G&=\frac{1}{2a^2}\avg{|\nabla\phi|^2},\\
+U&=\avg{V(\phi)}.
+\end{align}
+
+The averaged energy density is
+
+\begin{equation}
+\boxed{
+\bar{\rho}_\phi=K+G+U.
+}
+\label{eq:average_energy}
+\end{equation}
+
+The averaged pressure is defined using
+one third of the spatial stress trace,
+
+\begin{equation}
+\bar{p}_\phi
+=
+\frac{1}{3}\avg{T^i_{\ i}}.
+\end{equation}
+
+For the three-dimensional FLRW geometry,
+
+\begin{equation}
+\boxed{
+\bar{p}_\phi
+=
+K-\frac{G}{3}-U.
+}
+\label{eq:average_pressure}
+\end{equation}
+
+The effective equation-of-state parameter is
+
+\begin{equation}
+w_\phi
+=
+\frac{\bar{p}_\phi}
+{\bar{\rho}_\phi},
+\end{equation}
+
+provided $\bar{\rho}_\phi\neq0$.
+
+The pressure defined here is a spatial
+trace average and does not require
+individual field configurations to
+possess isotropic spatial stresses.
+
+% =====================================================
+\subsection{Cosmological energy balance}
+\label{subsec:energy_balance}
+% =====================================================
+
+For a time-independent scalar potential,
+the stress-energy tensor satisfies
+
+\begin{equation}
+\nabla_\mu T^{\mu\nu}=0.
+\end{equation}
+
+Spatial averaging over the periodic
+computational domain gives
+
+\begin{equation}
+\dot{\bar{\rho}}_\phi
++
+3H
+(\bar{\rho}_\phi+\bar{p}_\phi)
+=0.
+\end{equation}
+
+Substituting the averaged energy
+and pressure expressions yields
+
+\begin{equation}
+\bar{\rho}_\phi+\bar{p}_\phi
+=
+2K+\frac{2}{3}G.
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+\boxed{
+\dot{\bar{\rho}}_\phi=-6HK-2HG.
+}
+\label{eq:energy_balance}
+\end{equation}
+
+Integrating over cosmic time gives
+
+\begin{align}
+\bar{\rho}_\phi(t)-\bar{\rho}_\phi(0)
+=
+-\int_0^t
+\big[
+&6H(t')K(t')
+\nonumber\\
+&+2H(t')G(t')
+\big]\dd t'.
+\end{align}
+
+This expression motivates the
+numerical energy-balance residual,
+
+\begin{align}
+\mathcal{R}_E(t)
+=
+&\bar{\rho}_\phi(t)
+-\bar{\rho}_\phi(0)
+\nonumber\\
+&+
+\int_0^t(6HK+2HG)\dd t'.
+\label{eq:energy_residual}
+\end{align}
+
+For an exact solution satisfying
+periodic boundary conditions,
+
+\begin{equation}
+\mathcal{R}_E(t)=0.
+\end{equation}
+
+The normalized numerical error is
+
+\begin{equation}
+\epsilon_E(t)
+=
+\frac{|\mathcal{R}_E(t)|}
+{\bar{\rho}_\phi(0)},
+\label{eq:normalized_energy_error}
+\end{equation}
+
+for positive initial energy density.
+
+Its maximum over the simulation
+interval is
+
+\begin{equation}
+\epsilon_{E,\max}
+=
+\max_{0\leq t\leq t_f}
+\epsilon_E(t).
+\end{equation}
+
+This quantity provides a diagnostic
+of consistency between numerical
+field evolution and theoretical
+energy balance.
+
+In Minkowski spacetime, $H=0$,
+and the averaged energy density
+is conserved for a fixed potential.
+
+For explicitly time-dependent
+potentials, an additional source
+term appears,
+
+\begin{equation}
+\boxed{
+\dot{\bar{\rho}}_\phi
+=
+-6HK-2HG
++
+\avg{\frac{\partial V}{\partial t}}.
+}
+\label{eq:quench_energy_balance}
+\end{equation}
+
+The fixed-potential energy residual
+must therefore not be applied
+unchanged to the quench experiments
+described in Sec.~\ref{sec:kibble_zurek}.
+
+% =====================================================
+\subsection{Dimensionless normalization}
+\label{subsec:dimensionless_units}
+% =====================================================
+
+We introduce the characteristic
+inverse length scale
+
+\begin{equation}
+\mu=\sqrt{\lambda}\,v.
+\end{equation}
+
+Dimensionless field, temporal,
+and spatial coordinates are
+
+\begin{align}
+\varphi&=\frac{\phi}{v},\\
+\tau&=\mu t,\\
+\bm{y}&=\mu\bm{x}.
+\end{align}
+
+The dimensionless Hubble parameter is
+
+\begin{equation}
+h=\frac{H}{\mu}.
+\end{equation}
+
+The dimensionless field equation
+then becomes
+
+\begin{equation}
+\boxed{
+\frac{\partial^2\varphi}{\partial\tau^2}
++
+3h\frac{\partial\varphi}{\partial\tau}
+-
+\frac{\nabla_y^2\varphi}{a^2}
++
+\varphi(\varphi^2-1)=0.
+}
+\label{eq:dimensionless_eom}
+\end{equation}
+
+The corresponding dimensionless
+potential is
+
+\begin{equation}
+\widetilde{V}(\varphi)
+=
+\frac{V(\phi)}{\lambda v^4}
+=
+\frac{1}{4}(\varphi^2-1)^2.
+\end{equation}
+
+Unless otherwise specified, the
+numerical experiments adopt
+
+\begin{equation}
+\lambda=1,
+\qquad
+v=1.
+\end{equation}
+
+The normalized characteristic
+quantities are therefore
+
+\begin{align}
+\phi_{\mathrm{vac}}&=\pm1,\\
+m_\phi&=\sqrt{2},\\
+\Delta V&=\frac{1}{4}.
+\end{align}
+
+These quantities establish the
+reference scales used throughout
+the computational investigation.
+
+% =====================================================
+\subsection{Planar spatial reduction}
+\label{subsec:planar_reduction}
+% =====================================================
+
+Although the cosmological geometry
+contains three spatial dimensions,
+the principal simulations restrict
+the scalar field to configurations
+satisfying
+
+\begin{equation}
+\frac{\partial\phi}{\partial z}=0.
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+\phi=\phi(x,y,t),
+\end{equation}
+
+and the spatial Laplacian reduces to
+
+\begin{equation}
+\nabla^2\phi
+=
+\frac{\partial^2\phi}{\partial x^2}
++
+\frac{\partial^2\phi}{\partial y^2}.
+\end{equation}
+
+Importantly, the cosmological
+damping coefficient remains $3H$,
+rather than $2H$, because the
+background geometry retains three
+expanding spatial dimensions.
+
+The simulations therefore represent
+a planar reduction of a scalar
+field in three-dimensional FLRW
+spacetime, rather than an intrinsically
+$(2+1)$-dimensional cosmological model.
+
+Periodic boundary conditions are
+imposed in both computational
+directions,
+
+\begin{align}
+\phi(x+L_x,y,t)&=\phi(x,y,t),\\
+\phi(x,y+L_y,t)&=\phi(x,y,t).
+\end{align}
+
+For a square computational domain,
+
+\begin{equation}
+L_x=L_y=\Lbox.
+\end{equation}
+
+The resulting computational
+topology is the two-dimensional
+torus,
+
+\begin{equation}
+\mathbb{T}^2=S^1\times S^1.
+\end{equation}
+
+This topology is explicitly
+incorporated into the geometric
+defect measurements, connected-domain
+analysis, and topological invariants.
+
+The planar reduction substantially
+reduces computational cost while
+retaining nonlinear field evolution,
+symmetry breaking, and nontrivial
+domain topology.
+
+However, it does not reproduce
+the full geometry and statistical
+evolution of three-dimensional
+cosmological domain wall networks.
+
+% =====================================================
+% FIGURE
+% =====================================================
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\columnwidth]
+    {01_double_well_potential.pdf}
+    \caption{
+    Normalized quartic double-well
+    potential illustrating the unstable
+    symmetric configuration and the
+    two degenerate stable vacuum states.
+    }
+    \label{fig:double_well}
+\end{figure}

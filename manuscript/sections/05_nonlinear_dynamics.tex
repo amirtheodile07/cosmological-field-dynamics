@@ -1,0 +1,231 @@
+
+\section{Nonlinear Field Dynamics}
+\label{sec:nonlinear_dynamics}
+
+The quartic scalar field theory supports
+nonlinear interactions between localized
+topological solitons.
+
+Unlike isolated static configurations,
+colliding kink--antikink pairs generally
+require numerical treatment because
+the nonlinear field equation does not
+permit simple superposition.
+
+The numerical investigation considers
+the interaction of translational motion,
+internal vibrational modes, and radiation.
+
+\subsection{Kink--antikink initial conditions}
+
+A widely separated kink--antikink
+configuration may be approximated by
+
+\begin{align}
+\phi_{\mathrm{pair}}(x,0)
+=
+&v\tanh
+\left[
+\frac{\gamma(x+x_0)}{\delta_{\mathrm{w}}}
+\right]
+\nonumber\\
+&-
+v\tanh
+\left[
+\frac{\gamma(x-x_0)}{\delta_{\mathrm{w}}}
+\right]
+-v.
+\label{eq:pair_initial}
+\end{align}
+
+The initial separation is approximately
+
+\begin{equation}
+d_0=2x_0.
+\end{equation}
+
+The two solitons are assigned opposite
+velocities of equal magnitude.
+
+This superposition is an approximate
+initial configuration rather than
+an exact two-soliton solution.
+
+For sufficiently large initial
+separation, the overlap between
+the individual soliton tails
+is reduced.
+
+\subsection{Energy redistribution}
+
+The total energy of the one-dimensional
+Minkowski scalar field is
+
+\begin{equation}
+E(t)
+=
+\int
+\left[
+\frac{1}{2}\dot{\phi}^2
++
+\frac{1}{2}
+\left(
+\frac{\partial\phi}{\partial x}
+\right)^2
++
+V(\phi)
+\right]\dd x.
+\end{equation}
+
+For a closed system with suitable
+boundary conditions,
+
+\begin{equation}
+\frac{\dd E}{\dd t}=0.
+\end{equation}
+
+Although total energy is conserved,
+the distribution of energy between
+different field degrees of freedom
+can change substantially during
+a collision.
+
+The interacting system may transfer
+energy between translational motion,
+localized oscillations, and outgoing
+scalar radiation.
+
+\subsection{Scattering regimes}
+
+The collision outcome depends on
+the incoming soliton velocity
+and the nonlinear energy exchange
+during interaction.
+
+Relevant qualitative regimes include:
+
+\begin{itemize}
+
+\item Long-lived interacting or
+      oscillatory configurations.
+
+\item Repeated kink--antikink collisions.
+
+\item Separation following one or
+      more collisions.
+
+\item Radiation-dominated relaxation.
+
+\end{itemize}
+
+These categories provide a framework
+for interpreting numerical spacetime
+field diagrams.
+
+Their identification requires
+appropriate diagnostics and sufficient
+integration time.
+
+\subsection{Resonance mechanisms}
+
+The quartic kink possesses an internal
+shape mode with frequency
+
+\begin{equation}
+\omega_{\mathrm{s}}
+=
+\sqrt{\frac{3}{2}}
+\end{equation}
+
+in normalized units.
+
+The existence of this internal mode
+permits energy exchange between
+translational and vibrational
+degrees of freedom.
+
+A simplified resonance condition
+can be expressed schematically as
+
+\begin{equation}
+\omega_{\mathrm{s}}T_{12}
+\approx
+2\pi n+\theta,
+\end{equation}
+
+where $T_{12}$ denotes the interval
+between successive collisions,
+$n$ is an integer, and $\theta$
+represents an effective phase shift.
+
+Such resonance phenomena have been
+studied extensively in the quartic
+scalar field theory
+\cite{Campbell1983}.
+
+\subsection{Numerical collision diagnostics}
+
+The numerical scattering investigation
+uses field histories and velocity
+scans to examine candidate collision
+and escape behavior.
+
+Relevant diagnostics include the
+field amplitude near the interaction
+center, the evolution of localized
+energy, and the spatial separation
+of candidate soliton structures.
+
+The isolated-kink frequency provides
+a theoretical reference for examining
+oscillatory behavior.
+
+However, agreement with this frequency
+alone does not establish a specific
+resonance mechanism.
+
+\subsection{Interpretation and limitations}
+
+The scattering experiments constitute
+an exploratory investigation of
+established nonlinear soliton physics.
+
+Candidate escape windows and repeated
+collision trajectories should be
+distinguished from rigorously
+resolved resonance windows.
+
+A definitive classification would
+require finer velocity sampling,
+controlled spatial and temporal
+refinement, longer integration
+intervals, and systematic tracking
+of the outgoing soliton centers.
+
+Accordingly, the present work does
+not claim a new resonance hierarchy
+or a determination of universal
+critical scattering velocities.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\columnwidth]
+    {12_kink_antikink_spacetime.pdf}
+    \caption{
+    Representative spacetime evolution of
+    an interacting kink--antikink configuration.
+    }
+    \label{fig:collision_spacetime}
+\end{figure}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\columnwidth]
+    {19_scattering_outcome_map.pdf}
+    \caption{
+    Exploratory velocity-dependent scattering
+    diagnostics. Candidate escape outcomes
+    are not interpreted as a fully resolved
+    resonance hierarchy.
+    }
+    \label{fig:scattering_map}
+\end{figure}

@@ -1,0 +1,500 @@
+
+\section{Computational Topology}
+\label{sec:computational_topology}
+
+The scalar field configurations generated
+during symmetry breaking possess both
+geometrical and topological structure.
+
+In addition to measuring the total extent
+of domain walls, we characterize the
+connectivity and topology of the vacuum
+domains.
+
+The periodic computational domain requires
+explicit treatment of structures crossing
+the simulation boundaries.
+
+\subsection{Vacuum segmentation}
+
+The continuous scalar field is segmented
+into positive and negative vacuum regions,
+
+\begin{align}
+\Omega_+
+&=
+\{\bm{x}:\phi(\bm{x})\geq0\},
+\\
+\Omega_-
+&=
+\{\bm{x}:\phi(\bm{x})<0\}.
+\end{align}
+
+Domain walls are associated with the
+zero-level set
+
+\begin{equation}
+\Gamma=
+\{\bm{x}:\phi(\bm{x})=0\}.
+\end{equation}
+
+During early stages of symmetry breaking,
+the zero-level set may also contain
+transient sign changes not associated
+with fully relaxed domain walls.
+
+\subsection{Lattice wall-length estimator}
+
+A simple discrete wall-length estimator
+counts nearest-neighbor sign changes.
+
+Define the binary sign variable
+
+\begin{equation}
+s_{i,j}
+=
+\begin{cases}
++1, & \phi_{i,j}\geq0,\\
+-1, & \phi_{i,j}<0.
+\end{cases}
+\end{equation}
+
+The lattice wall length is
+
+\begin{align}
+L_{\mathrm{lat}}
+=
+\frac{\dx}{2}
+\sum_{i,j}
+\big[
+&|s_{i+1,j}-s_{i,j}|
+\nonumber\\
++
+&|s_{i,j+1}-s_{i,j}|
+\big].
+\end{align}
+
+Periodic wrapping is applied to
+the neighboring indices.
+
+This estimator is computationally
+efficient but depends on the
+orientation of the wall relative
+to the Cartesian lattice.
+
+\subsection{Orientation bias}
+
+For a straight interface of length
+$L$ oriented at angle $\theta$
+relative to a coordinate axis,
+the continuum limit of the
+lattice estimator is
+
+\begin{equation}
+L_{\mathrm{lat}}
+=
+L\left(
+|\cos\theta|+|\sin\theta|
+\right).
+\end{equation}
+
+The orientation-dependent ratio is
+
+\begin{equation}
+\frac{L_{\mathrm{lat}}}{L}
+=
+|\cos\theta|+|\sin\theta|.
+\end{equation}
+
+For uniformly distributed interface
+orientations, the angular average gives
+
+\begin{equation}
+\boxed{
+\avg{\frac{L_{\mathrm{lat}}}{L}}
+=
+\frac{4}{\pi}
+\approx1.27324.
+}
+\end{equation}
+
+The lattice estimator can therefore
+systematically overestimate the
+length of an isotropically oriented
+wall network.
+
+\subsection{Geometric contour reconstruction}
+
+A geometric estimator is constructed
+by interpolating the zero-level set
+within individual lattice cells.
+
+For an edge connecting two field
+values of opposite sign, linear
+interpolation places the zero
+crossing at
+
+\begin{equation}
+\bm{x}_0
+=
+\bm{x}_1
++
+\frac{-\phi_1}{\phi_2-\phi_1}
+(\bm{x}_2-\bm{x}_1).
+\end{equation}
+
+The marching-squares procedure
+connects the corresponding
+intersections into contour segments.
+
+The geometric wall length is
+
+\begin{equation}
+\boxed{
+L_{\mathrm{geo}}
+=
+\sum_{\alpha}
+\left|
+\bm{x}_{\alpha,2}
+-
+\bm{x}_{\alpha,1}
+\right|.
+}
+\end{equation}
+
+Periodic padding is used to include
+segments crossing the computational
+boundaries.
+
+The total length is obtained by
+summing the reconstructed segments;
+the procedure does not require
+assembling every segment into a
+globally connected contour.
+
+\subsection{Circular-interface benchmark}
+
+An analytical circular interface
+with radius $R$ possesses length
+
+\begin{equation}
+L_{\mathrm{exact}}=2\pi R.
+\end{equation}
+
+The benchmark uses
+
+\begin{equation}
+R=8,
+\end{equation}
+
+giving
+
+\begin{equation}
+L_{\mathrm{exact}}
+=
+16\pi
+\approx50.26548.
+\end{equation}
+
+The measured relative errors are
+summarized in
+Table~\ref{tab:circle_topology}.
+
+\begin{table}[htbp]
+\centering
+\caption{
+Relative errors for the circular
+wall-length benchmark.
+}
+\label{tab:circle_topology}
+
+\begin{tabular}{rcc}
+\toprule
+$N$ & Lattice error & Geometric error\\
+\midrule
+
+32
+& $0.2931$
+& $6.32\times10^{-4}$\\
+
+64
+& $0.2434$
+& $4.40\times10^{-4}$\\
+
+128
+& $0.2683$
+& $8.95\times10^{-5}$\\
+
+256
+& $0.2807$
+& $2.27\times10^{-5}$\\
+
+512
+& $0.2745$
+& $5.78\times10^{-6}$\\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+The lattice estimator retains
+a substantial orientation bias
+under refinement.
+
+In contrast, the geometric
+estimator exhibits decreasing
+error and accurately reproduces
+the analytical circle length.
+
+At the finest resolution,
+the relative geometric error
+is approximately
+
+\begin{equation}
+5.78\times10^{-6}.
+\end{equation}
+
+This benchmark establishes the
+advantage of geometric contour
+reconstruction for measuring
+smooth interfaces.
+
+\subsection{Connected components}
+
+The binary vacuum domains are
+represented as closed cubical
+complexes on the periodic lattice.
+
+The number of connected components
+is characterized by the zeroth
+Betti number,
+
+\begin{equation}
+\beta_0
+=
+\text{number of connected components}.
+\end{equation}
+
+Connectivity includes shared
+edges and vertices under the
+closed-pixel convention.
+
+Periodic identifications are
+included when determining
+whether components connect
+across opposite boundaries.
+
+\subsection{Euler characteristic}
+
+For a two-dimensional cubical
+complex, the Euler characteristic
+is
+
+\begin{equation}
+\boxed{
+\chi=N_0-N_1+N_2,
+}
+\end{equation}
+
+where $N_0$, $N_1$, and $N_2$
+denote the numbers of unique
+vertices, edges, and faces.
+
+The Euler--Poincare identity is
+
+\begin{equation}
+\boxed{
+\chi=\beta_0-\beta_1+\beta_2.
+}
+\label{eq:euler_poincare}
+\end{equation}
+
+The first Betti number measures
+independent one-dimensional
+homology cycles.
+
+On the periodic torus, these
+cycles can correspond to either
+local holes or structures wrapping
+around the computational domain.
+
+The second Betti number detects
+closed two-dimensional homology
+classes.
+
+For the closed-pixel subsets
+considered here, a completely
+occupied periodic torus has
+
+\begin{equation}
+(\beta_0,\beta_1,\beta_2)
+=
+(1,2,1).
+\end{equation}
+
+Its Euler characteristic is
+
+\begin{equation}
+\chi(\mathbb{T}^2)=0.
+\end{equation}
+
+For proper subsets of the
+connected toroidal lattice,
+the implemented construction
+has no nontrivial
+two-dimensional homology class.
+
+The first Betti number can
+therefore be obtained using
+
+\begin{equation}
+\boxed{
+\beta_1=\beta_0+\beta_2-\chi.
+}
+\end{equation}
+
+The computational treatment follows
+standard concepts from algebraic
+and computational topology
+\cite{Edelsbrunner2010}.
+
+\subsection{Connected-domain areas}
+
+For a connected component
+containing $n_\alpha$ occupied
+lattice cells, its comoving
+area is
+
+\begin{equation}
+A_\alpha=n_\alpha\dx^2.
+\end{equation}
+
+The distribution of component
+areas provides information beyond
+the total wall length.
+
+Characteristic component sizes
+may be constructed from
+equivalent circular radii,
+
+\begin{equation}
+R_\alpha
+=
+\sqrt{
+\frac{A_\alpha}{\pi}
+}.
+\end{equation}
+
+Such geometrical measures
+complement Fourier-space
+correlation lengths.
+
+\subsection{Topological quench measurements}
+
+The geometric wall-length estimator
+is applied to the refined quench
+ensemble described in
+Sec.~\ref{sec:kibble_zurek}.
+
+All forty formation configurations
+were successfully processed.
+
+The measured density exponents are
+
+\begin{table}[htbp]
+\centering
+\caption{
+Comparison of lattice and geometric
+wall-density scaling.
+}
+\label{tab:geometric_scaling}
+
+\begin{tabular}{lcc}
+\toprule
+Estimator & Exponent & $R^2$\\
+\midrule
+
+Lattice
+& $-0.3220\pm0.0306$
+& $0.9485$\\
+
+Geometric
+& $-0.3197\pm0.0299$
+& $0.9502$\\
+
+Reference
+& $-1/3$
+& ---\\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two estimators yield similar
+scaling exponents despite their
+different absolute normalization.
+
+This suggests that the observed
+quench-rate dependence is not
+solely an artifact of the
+Cartesian wall-counting
+prescription.
+
+The conclusion remains restricted
+to the investigated ensemble.
+
+\subsection{Topological validation}
+
+The computational topology
+implementation was evaluated using
+analytically motivated benchmark
+configurations.
+
+The checks include periodic
+translation invariance, uniform
+vacuum configurations, known
+topological structures,
+nonnegative Betti numbers,
+and Euler--Poincare consistency.
+
+All twelve checks recorded in
+the geometric topology validation
+dataset passed.
+
+The geometric and topological
+diagnostics provide complementary
+descriptions of the nonlinear
+scalar field configurations.
+
+The connectivity convention
+used for cubical complexes
+and the diagonal ambiguity
+resolution used for marching
+squares need not coincide in
+every ambiguous lattice cell.
+
+This distinction should be retained
+when interpreting the topology of
+poorly resolved interfaces.
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\columnwidth]
+    {35_circle_wall_convergence.pdf}
+    \caption{
+    Analytical circular-interface benchmark
+    comparing lattice and geometric wall-length
+    estimators under spatial refinement.
+    }
+    \label{fig:circle_convergence}
+\end{figure}
+
+\begin{figure*}[tbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]
+    {39_geometric_scaling_comparison.pdf}
+    \caption{
+    Comparison of quench-rate scaling using
+    lattice and geometric wall-density estimators.
+    }
+    \label{fig:geometric_scaling}
+\end{figure*}

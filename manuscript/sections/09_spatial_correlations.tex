@@ -1,0 +1,361 @@
+
+\section{Spatial Correlation Functions}
+\label{sec:spatial_correlations}
+
+The nonlinear scalar field configurations
+contain spatial structure spanning
+multiple characteristic length scales.
+
+Fourier-space statistics and real-space
+correlation functions provide
+complementary descriptions of this
+structure.
+
+\subsection{Connected field fluctuations}
+
+The spatial average of the field
+is defined by
+
+\begin{equation}
+\bar{\phi}(t)
+=
+\frac{1}{A}
+\int_A \phi(\bm{x},t)\dd^2x.
+\end{equation}
+
+The connected field fluctuation is
+
+\begin{equation}
+\delta\phi(\bm{x},t)
+=
+\phi(\bm{x},t)-\bar{\phi}(t).
+\end{equation}
+
+Removing the spatial mean prevents
+the homogeneous mode from dominating
+the connected correlation statistics.
+
+\subsection{Fourier decomposition}
+
+For a periodic square domain,
+
+\begin{equation}
+\delta\phi(\bm{x},t)
+=
+\sum_{\bm{k}}
+\widetilde{\phi}(\bm{k},t)
+\ee^{\ii\bm{k}\cdot\bm{x}},
+\end{equation}
+
+where the allowed wavenumbers are
+
+\begin{equation}
+\bm{k}
+=
+\frac{2\pi}{\Lbox}
+(n_x,n_y).
+\end{equation}
+
+The Fourier coefficients are normalized
+so that Parseval's identity gives
+
+\begin{equation}
+\avg{|\delta\phi|^2}
+=
+\sum_{\bm{k}}
+|\widetilde{\phi}(\bm{k})|^2.
+\end{equation}
+
+Define the discrete modal power as
+
+\begin{equation}
+P(\bm{k},t)
+=
+|\widetilde{\phi}(\bm{k},t)|^2.
+\end{equation}
+
+The resulting spectrum characterizes
+the distribution of connected field
+variance across spatial frequencies.
+
+\subsection{Spectral characteristic length}
+
+A spectral characteristic length
+can be constructed from the
+inverse power-weighted mean
+wavenumber,
+
+\begin{equation}
+\boxed{
+\xicom
+=
+\frac{
+\sum_{\bm{k}\neq0}P(\bm{k})
+}{
+\sum_{\bm{k}\neq0}
+|\bm{k}|P(\bm{k})
+}.
+}
+\label{eq:spectral_length}
+\end{equation}
+
+This convention defines an inverse
+wavenumber without an additional
+factor of $2\pi$.
+
+The corresponding physical
+characteristic length is
+
+\begin{equation}
+\boxed{
+\xiphys=a(t)\xicom.
+}
+\label{eq:physical_spectral_length}
+\end{equation}
+
+Large-scale power increases the
+spectral length, while enhanced
+small-scale power decreases it.
+
+Consequently, the spectral length
+can respond to scalar radiation
+and field oscillations in addition
+to changes in domain geometry.
+
+\subsection{Connected two-point correlation}
+
+The connected spatial
+autocorrelation function is
+
+\begin{equation}
+C(\bm{r},t)
+=
+\avg{
+\delta\phi(\bm{x},t)
+\delta\phi(\bm{x}+\bm{r},t)
+}.
+\end{equation}
+
+For a periodic lattice, the
+correlation function can be
+calculated efficiently using
+the inverse discrete Fourier
+transform of the power spectrum.
+
+The normalized correlation
+function is
+
+\begin{equation}
+\widehat{C}(\bm{r},t)
+=
+\frac{C(\bm{r},t)}{C(0,t)},
+\end{equation}
+
+provided that $C(0,t)>0$.
+
+Radial averaging gives
+
+\begin{equation}
+\widehat{C}(r,t)
+=
+\avg{
+\widehat{C}(\bm{r},t)
+}_{|\bm{r}|=r}.
+\end{equation}
+
+A real-space correlation length
+is estimated from the first
+crossing satisfying
+
+\begin{equation}
+\boxed{
+\widehat{C}(\xi_C,t)=\ee^{-1}.
+}
+\end{equation}
+
+Linear interpolation between
+neighboring radial bins improves
+the resolution of the crossing
+estimate.
+
+When no valid crossing exists,
+a finite correlation length
+should not be inferred from
+this definition.
+
+\subsection{Structure factor}
+
+The radially averaged modal
+power defines a discrete
+structure factor,
+
+\begin{equation}
+S(k,t)
+=
+\avg{
+P(\bm{k},t)
+}_{|\bm{k}|\simeq k}.
+\end{equation}
+
+The bin average is distinct from
+the total power integrated
+over an annular shell.
+
+For a system described by a
+single growing characteristic
+length, phase-ordering theory
+suggests a dynamic scaling
+form \cite{Bray1994}.
+
+In continuum notation,
+
+\begin{equation}
+S_{\mathrm{cont}}(k,t)
+=
+\xi^d
+f(k\xi),
+\end{equation}
+
+where $d$ is the spatial
+dimension.
+
+For the planar computational
+domain,
+
+\begin{equation}
+d=2.
+\end{equation}
+
+The overall normalization of
+a discrete structure factor
+must be taken into account
+when comparing this scaling
+form with numerical spectra.
+
+\subsection{Porod reference behavior}
+
+For sharp interfaces separating
+ordered scalar domains, the
+large-wavenumber structure
+factor can exhibit Porod
+scaling,
+
+\begin{equation}
+S(k)\propto k^{-(d+1)}.
+\end{equation}
+
+In two spatial dimensions,
+the corresponding reference
+behavior is
+
+\begin{equation}
+\boxed{
+S(k)\propto k^{-3}.
+}
+\end{equation}
+
+A physically meaningful
+Porod regime requires an
+intermediate range of scales
+between the characteristic
+domain size and interface
+thickness.
+
+Lattice-scale effects,
+finite wall thickness,
+and scalar radiation can
+modify the measured spectrum.
+
+A fitted spectral slope near
+$-3$ is therefore insufficient
+by itself to establish an
+asymptotic Porod regime.
+
+\subsection{Correlation collapse}
+
+Dynamic scaling may also be
+investigated through the
+real-space relation
+
+\begin{equation}
+\widehat{C}(r,t)
+=
+g\left(
+\frac{r}{\xi(t)}
+\right).
+\end{equation}
+
+Approximate collapse of
+correlation curves under
+this rescaling would suggest
+that the evolving configurations
+share a characteristic
+geometrical structure.
+
+The present investigation
+uses correlation curves and
+structure factors extracted
+from the stored cosmological
+field histories.
+
+Such measurements are
+treated as exploratory
+scaling diagnostics.
+
+\subsection{Sensitivity to small-scale fluctuations}
+
+The raw scalar field contains
+both vacuum-domain structure
+and oscillatory excitations.
+
+To investigate the influence
+of small-scale fluctuations,
+additional diagnostic fields
+are constructed using Gaussian
+smoothing and binary
+vacuum segmentation.
+
+For Gaussian smoothing,
+
+\begin{equation}
+\widetilde{\phi}_{\mathrm{sm}}(\bm{k})
+=
+W(k)\widetilde{\phi}(\bm{k}),
+\end{equation}
+
+with the smoothing scale
+specified in physical units.
+
+The binary sign field is
+
+\begin{equation}
+s(\bm{x})
+=
+\operatorname{sgn}\phi(\bm{x}),
+\end{equation}
+
+with a consistent convention
+for zero-valued cells.
+
+Comparisons between the raw,
+smoothed, and binary fields
+help distinguish changes in
+domain geometry from changes
+in the small-scale field
+spectrum.
+
+None of these diagnostic
+transformations is applied
+to alter the underlying
+dynamical evolution.
+\begin{figure*}[tbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]
+    {50_correlation_length_evolution.pdf}
+    \caption{
+    Evolution of characteristic correlation
+    lengths extracted from the cosmological
+    scalar field histories.
+    }
+    \label{fig:correlation_lengths}
+\end{figure*}

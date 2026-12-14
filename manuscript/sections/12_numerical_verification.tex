@@ -1,0 +1,560 @@
+
+\section{Numerical Verification}
+\label{sec:numerical_verification}
+
+Numerical verification is essential
+for distinguishing physical
+behavior from artifacts introduced
+by spatial discretization,
+temporal integration, and
+finite computational volumes.
+
+The present framework employs
+analytical benchmarks,
+spectral convergence tests,
+energy-balance diagnostics,
+and independent spatial and
+temporal refinement experiments.
+
+\subsection{Analytical soliton benchmarks}
+
+The analytical kink solution
+provides exact reference
+values for the field profile,
+wall tension, characteristic
+width, and topological charge.
+
+The soliton validation
+dataset contains ten
+successful benchmark checks.
+
+These include agreement with
+the asymptotic vacuum states,
+analytical tension,
+topological charge,
+the gradient--potential
+energy relation, and
+second-order spatial
+convergence.
+
+\subsection{Linear fluctuation spectrum}
+
+The linear stability operator
+of the isolated kink is
+
+\begin{equation}
+\mathcal{L}_{\mathrm{K}}
+=
+-\frac{\dd^2}{\dd x^2}
++
+V''(\phi_{\mathrm{K}}).
+\end{equation}
+
+The theoretical discrete
+eigenvalues in normalized
+units are
+
+\begin{equation}
+\omega_0^2=0,
+\qquad
+\omega_{\mathrm{s}}^2=\frac{3}{2}.
+\end{equation}
+
+The numerical eigenvalue
+measurements under spatial
+refinement are
+
+\begin{table}[htbp]
+\centering
+\caption{
+Numerical kink fluctuation
+eigenvalues under spatial refinement.
+}
+\label{tab:spectral_validation}
+
+\begin{tabular}{ccc}
+\toprule
+$\dx$ &
+$\omega_0^2$ &
+$\omega_{\mathrm{s}}^2$\\
+\midrule
+
+$0.16$
+& $-1.2226\times10^{-3}$
+& $1.497624$\\
+
+$0.08$
+& $-3.0498\times10^{-4}$
+& $1.499409$\\
+
+$0.04$
+& $-7.6204\times10^{-5}$
+& $1.499852$\\
+
+$0.02$
+& $-1.9048\times10^{-5}$
+& $1.499963$\\
+
+$0.01$
+& $-4.7620\times10^{-6}$
+& $1.499991$\\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both discrete eigenvalues
+approach their analytical
+limits under refinement.
+
+The small negative numerical
+translation-mode eigenvalue
+approaches zero quadratically
+with grid spacing.
+
+It is therefore consistent
+with a discretization effect
+rather than an instability
+of the continuum kink.
+
+At the finest tested resolution,
+the absolute shape-mode
+eigenvalue error is approximately
+
+\begin{equation}
+9.23\times10^{-6}.
+\end{equation}
+
+\subsection{Smooth-field temporal convergence}
+
+The complete cosmological
+integration scheme is
+tested using a smooth
+periodic initial field.
+
+A higher-temporal-resolution
+calculation provides the
+reference solution.
+
+The test uses
+
+\begin{align}
+\Lbox&=16,\\
+N&=64,\\
+\dx&=0.25,\\
+t_f&=8.
+\end{align}
+
+The temporal reference
+step is
+
+\begin{equation}
+\dt_{\mathrm{ref}}
+=
+0.00390625.
+\end{equation}
+
+The measured RMS
+field differences are
+
+\begin{table}[htbp]
+\centering
+\caption{
+Temporal refinement results
+for the smooth-field benchmark.
+}
+\label{tab:temporal_validation}
+
+\begin{tabular}{ccc}
+\toprule
+$\dt$ & RMS error & Reduction\\
+\midrule
+
+$0.0625$
+& $3.4055\times10^{-4}$
+& ---\\
+
+$0.03125$
+& $8.4008\times10^{-5}$
+& $4.054$\\
+
+$0.015625$
+& $1.9994\times10^{-5}$
+& $4.202$\\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+A logarithmic regression
+gives the effective
+convergence order
+
+\begin{equation}
+\boxed{
+p_t=2.04511367.
+}
+\end{equation}
+
+The standalone reproduction
+of the benchmark gives
+
+\begin{equation}
+R_t^2=0.99994684.
+\end{equation}
+
+The measured order is
+consistent with second-order
+temporal integration.
+
+\subsection{Smooth-field spatial convergence}
+
+Spatial refinement is
+examined at fixed
+computational volume,
+
+\begin{equation}
+\Lbox=16.
+\end{equation}
+
+The reference calculation
+uses a grid containing
+
+\begin{equation}
+N_{\mathrm{ref}}=256
+\end{equation}
+
+points along each
+spatial dimension.
+
+The reference field is
+sampled on the coarser
+lattice positions before
+evaluating the RMS error.
+
+The time step is fixed at
+
+\begin{equation}
+\dt=0.0078125.
+\end{equation}
+
+The measured errors are
+
+\begin{table}[htbp]
+\centering
+\caption{
+Spatial refinement results
+for the smooth-field benchmark.
+}
+\label{tab:spatial_validation}
+
+\begin{tabular}{rccc}
+\toprule
+$N$ & $\dx$ & RMS error & Ratio\\
+\midrule
+
+32
+& $0.5$
+& $1.4500\times10^{-2}$
+& ---\\
+
+64
+& $0.25$
+& $3.2920\times10^{-3}$
+& $4.405$\\
+
+128
+& $0.125$
+& $6.4989\times10^{-4}$
+& $5.065$\\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+The effective spatial
+convergence order is
+
+\begin{equation}
+\boxed{
+p_x=2.23983770.
+}
+\end{equation}
+
+The standalone reproduction
+gives
+
+\begin{equation}
+R_x^2=0.99932460.
+\end{equation}
+
+The measured order is
+approximately consistent
+with the expected
+second-order discretization.
+
+Because the reference
+solution possesses finite
+spatial resolution,
+the effective slope may
+differ from its asymptotic
+continuum value.
+
+The result is not interpreted
+as evidence of a formally
+higher-order spatial method.
+
+\subsection{Energy-balance verification}
+
+The comprehensive notebook
+validation records the
+maximum normalized
+energy-balance error
+for the temporal
+refinement experiments as
+
+\begin{equation}
+\epsilon_{E,t}
+=
+4.0482\times10^{-4}.
+\end{equation}
+
+For the spatial
+refinement experiments,
+
+\begin{equation}
+\epsilon_{E,x}
+=
+6.3310\times10^{-6}.
+\end{equation}
+
+The independent standalone
+implementation tracks
+the maximum residual
+at every integration step
+and reports slightly
+different energy-error
+maxima.
+
+The field RMS errors
+and convergence exponents
+agree between the
+two implementations.
+
+The distinction between
+sampled and every-step
+energy diagnostics is
+retained when comparing
+their reported maxima.
+
+\subsection{Finite-volume pilot experiment}
+
+A finite periodic domain
+can influence large-scale
+correlations and
+defect-network evolution.
+
+A preliminary volume
+sensitivity study is
+therefore performed using
+
+\begin{equation}
+\Lbox\in\{16,32,64\},
+\end{equation}
+
+at fixed comoving
+spatial resolution,
+
+\begin{equation}
+\dx=0.25.
+\end{equation}
+
+The corresponding grid
+sizes are
+
+\begin{equation}
+N\in\{64,128,256\}.
+\end{equation}
+
+Three stochastic
+realizations are
+computed at each
+volume, giving nine
+simulations.
+
+The dimensionless
+finite-volume diagnostic is
+
+\begin{equation}
+\mathcal{F}
+=
+\frac{\xiphys}{a\Lbox}
+=
+\frac{\xicom}{\Lbox}.
+\end{equation}
+
+The largest measured
+value in the finite-volume
+pilot is approximately
+
+\begin{equation}
+\mathcal{F}_{\max}=0.1310.
+\end{equation}
+
+The maximum normalized
+energy-balance error
+among these runs is
+
+\begin{equation}
+1.7486\times10^{-4}.
+\end{equation}
+
+The finite-volume runs
+use volume-dependent
+random-seed realizations.
+
+Consequently, comparisons
+between different box
+sizes are not paired
+realizations of an
+identical underlying field.
+
+The small number of
+realizations and the
+observed volume dependence
+of characteristic lengths
+prevent a conclusion
+that the nonlinear
+network is fully
+volume converged.
+
+\subsection{Final validation checks}
+
+The comprehensive numerical
+verification notebook records
+seven final validation
+checks.
+
+\begin{table*}[htbp]
+\centering
+\caption{
+Final notebook verification checks.
+These are distinct from the complete
+automated software test suite.
+}
+\label{tab:final_validation}
+
+\begin{tabular}{lc}
+\toprule
+Validation criterion & Result\\
+\midrule
+
+Temporal effective convergence order
+within the prescribed acceptance interval
+& Pass\\
+
+Spatial effective convergence order
+within the prescribed acceptance interval
+& Pass\\
+
+Temporal energy-balance error below $1\%$
+& Pass\\
+
+Spatial energy-balance error below $1\%$
+& Pass\\
+
+Finite-volume energy-balance error below $1\%$
+& Pass\\
+
+Complete finite-volume simulation ensemble
+& Pass\\
+
+Uniform vacuum produces zero wall density
+& Pass\\
+
+\bottomrule
+\end{tabular}
+\end{table*}
+
+All seven recorded checks
+were satisfied.
+
+\subsection{Automated software verification}
+
+In addition to notebook-based
+scientific verification,
+the reusable Python package
+includes automated tests
+covering analytical functions,
+boundary conditions,
+cosmological backgrounds,
+integration procedures,
+topological diagnostics,
+and correlation statistics.
+
+Continuous integration
+is configured to execute
+the test suite across
+multiple Python environments.
+
+Software verification
+provides an additional
+check on implementation
+consistency.
+
+It is not a substitute
+for physical modeling
+validation, nonlinear
+resolution studies,
+or independent
+reproduction of the
+scientific results.
+
+\subsection{Verification summary}
+
+The combined analytical
+and numerical benchmarks
+demonstrate consistency
+with the intended
+second-order numerical
+scheme.
+
+Energy-balance diagnostics
+remain small for the
+investigated verification
+experiments.
+
+The principal remaining
+uncertainty is not whether
+the smooth-field solver
+exhibits the expected
+formal convergence,
+but whether fully nonlinear
+defect-network observables
+have reached sufficient
+spatial, temporal,
+and statistical convergence.
+\begin{figure*}[tbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]
+    {54_full_solver_convergence.pdf}
+    \caption{
+    Temporal and spatial refinement results
+    for the complete scalar field integration
+    scheme compared with second-order reference
+    behavior.
+    }
+    \label{fig:solver_convergence}
+\end{figure*}
+
+\begin{figure*}[tbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]
+    {55_finite_volume_sensitivity.pdf}
+    \caption{
+    Preliminary finite-volume sensitivity
+    measurements at fixed comoving spatial
+    resolution.
+    }
+    \label{fig:finite_volume}
+\end{figure*}

@@ -1,0 +1,346 @@
+
+\section{Scalar Field Evolution in Expanding Backgrounds}
+\label{sec:cosmological_expansion}
+
+The cosmological simulations investigate
+how prescribed background expansion
+modifies the nonlinear evolution of
+classical scalar fields.
+
+Unlike the time-dependent quench
+experiments, these simulations
+employ the fixed quartic double-well
+potential.
+
+The field is initially placed near
+the unstable symmetric configuration.
+
+\subsection{Background comparison}
+
+The four prescribed background models
+are Minkowski spacetime,
+radiation-dominated expansion,
+matter-dominated expansion,
+and de Sitter expansion.
+
+For the expanding backgrounds,
+
+\begin{equation}
+H_0=0.02,
+\qquad
+a(0)=1.
+\end{equation}
+
+The Minkowski background instead
+satisfies $H=0$ throughout.
+
+The principal comparison uses
+identical initial field configurations
+for each background.
+
+The simulation parameters are
+
+\begin{align}
+N&=128,\\
+\dx&=0.5,\\
+\Lbox&=64,\\
+\dt&=0.0625,\\
+t_f&=60.
+\end{align}
+
+The initial field fluctuations
+have root-mean-square amplitude
+
+\begin{equation}
+A_{\mathrm{rms}}=0.02,
+\end{equation}
+
+with a fixed random seed.
+
+\subsection{Hubble damping}
+
+The cosmological field equation
+contains the damping term
+
+\begin{equation}
+3H\dot{\phi}.
+\end{equation}
+
+For an expanding background,
+$H>0$, and the averaged
+kinetic contribution to the
+energy-loss rate is
+
+\begin{equation}
+-6HK.
+\end{equation}
+
+The gradient energy also contributes
+to the energy evolution through
+
+\begin{equation}
+-2HG.
+\end{equation}
+
+These effects modify the
+redistribution of energy between
+field oscillations, gradients,
+and vacuum domains.
+
+The background also changes
+the physical distance associated
+with a fixed comoving separation.
+
+\subsection{Linear homogeneous benchmark}
+
+For a spatially homogeneous field,
+
+\begin{equation}
+\nabla^2\phi=0,
+\end{equation}
+
+the field equation reduces to
+
+\begin{equation}
+\ddot{\phi}
++
+3H\dot{\phi}
++
+V'(\phi)
+=
+0.
+\end{equation}
+
+This ordinary differential equation
+provides an independent benchmark
+for the cosmological integrator.
+
+For a homogeneous massless field,
+
+\begin{equation}
+\ddot{\phi}+3H\dot{\phi}=0.
+\end{equation}
+
+The exact canonical momentum
+satisfies
+
+\begin{equation}
+\frac{\dd}{\dd t}
+(a^3\dot{\phi})=0.
+\end{equation}
+
+Thus,
+
+\begin{equation}
+\boxed{
+\dot{\phi}(t)
+=
+\dot{\phi}(0)a^{-3}(t).
+}
+\end{equation}
+
+The field evolution is
+
+\begin{equation}
+\phi(t)
+=
+\phi(0)
++
+\dot{\phi}(0)
+\int_0^t a^{-3}(t')\dd t'.
+\end{equation}
+
+This provides a direct analytical
+test of cosmological damping.
+
+\subsection{Comoving and physical wall densities}
+
+Let $L_{\mathrm{wall,com}}$
+denote the total wall length
+measured in comoving coordinates.
+
+The comoving wall density is
+
+\begin{equation}
+\Dcom
+=
+\frac{
+L_{\mathrm{wall,com}}
+}{
+A_{\mathrm{com}}
+}.
+\end{equation}
+
+Physical lengths transform as
+
+\begin{equation}
+L_{\mathrm{wall,phys}}
+=
+aL_{\mathrm{wall,com}},
+\end{equation}
+
+while physical areas transform as
+
+\begin{equation}
+A_{\mathrm{phys}}
+=
+a^2A_{\mathrm{com}}.
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+\boxed{
+\Dphys=\frac{\Dcom}{a}.
+}
+\label{eq:physical_density}
+\end{equation}
+
+This relation separates
+geometric dilution from
+changes in the comoving
+network configuration.
+
+Even if the comoving wall
+network were perfectly static,
+its physical density would
+decrease as $a^{-1}$.
+
+\subsection{Cosmological energy diagnostics}
+
+The numerical cosmological
+energy-balance measurements
+are summarized in
+Table~\ref{tab:flrw_energy}.
+
+\begin{table}[htbp]
+\centering
+\caption{
+Maximum sampled normalized
+energy-balance errors for
+the principal cosmological
+simulations.
+}
+\label{tab:flrw_energy}
+
+\begin{tabular}{lc}
+\toprule
+Background & Energy-balance error\\
+\midrule
+
+Minkowski
+& $9.23\times10^{-4}$\\
+
+Radiation
+& $1.98\times10^{-3}$\\
+
+Matter
+& $2.07\times10^{-3}$\\
+
+de Sitter
+& $2.41\times10^{-3}$\\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four background calculations
+exhibit sampled normalized
+energy-balance errors below
+approximately $0.25\%$.
+
+These results establish
+consistency with the expected
+integrated energy evolution.
+
+Energy-balance agreement alone,
+however, does not establish
+spatial resolution of individual
+domain walls.
+
+\subsection{Temporal convergence}
+
+The measured effective temporal
+convergence orders for the
+homogeneous cosmological
+benchmarks are
+
+\begin{table}[htbp]
+\centering
+\caption{
+Temporal convergence in the
+homogeneous FLRW benchmarks.
+}
+\label{tab:flrw_orders}
+
+\begin{tabular}{lc}
+\toprule
+Background & Measured order\\
+\midrule
+Minkowski & $2.0011$\\
+Radiation & $2.0059$\\
+Matter & $2.0058$\\
+de Sitter & $2.0048$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The measurements are consistent
+with the expected second-order
+temporal integration scheme.
+
+\subsection{Expansion-dependent resolution}
+
+The physical lattice spacing
+increases as
+
+\begin{equation}
+\dx_{\mathrm{phys}}=a\dx.
+\end{equation}
+
+For the normalized static
+wall width $\delta_{\mathrm{w}}
+=\sqrt{2}$, the initial
+characteristic resolution is
+
+\begin{equation}
+N_{\mathrm{wall}}(0)
+=
+\frac{\sqrt{2}}{0.5}
+\approx2.83.
+\end{equation}
+
+By the end of the simulation,
+the characteristic wall-resolution
+ratio decreases substantially
+in the expanding backgrounds.
+
+The de Sitter calculation
+is especially affected because
+of the exponential growth
+of the scale factor.
+
+Late-time measurements must
+therefore be interpreted with
+explicit consideration of
+underresolution.
+
+The principal cosmological
+comparison provides an
+exploratory investigation
+of expansion-dependent field
+dynamics rather than a fully
+converged measurement of
+late-time domain wall scaling.
+\begin{figure*}[tbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {44_cosmological_domain_networks.pdf}
+    \caption{
+    Comparative nonlinear scalar field
+    configurations across Minkowski,
+    radiation-dominated, matter-dominated,
+    and de Sitter backgrounds.
+    }
+    \label{fig:cosmological_networks}
+\end{figure*}

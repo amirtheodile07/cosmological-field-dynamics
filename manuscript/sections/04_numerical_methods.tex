@@ -1,0 +1,586 @@
+
+\section{Numerical Methodology}
+\label{sec:numerical_methods}
+
+The nonlinear scalar field equations derived
+in Sec.~\ref{sec:theoretical_framework}
+are solved using finite-difference spatial
+discretization and explicit time integration.
+
+The numerical framework is designed to support
+analytical verification, nonlinear field
+evolution, cosmological expansion, statistical
+ensembles, and periodic topological analysis.
+
+\subsection{Computational lattice}
+
+The two-dimensional computational domain is
+represented by a uniform Cartesian lattice,
+
+\begin{equation}
+x_i=i\dx,
+\qquad
+y_j=j\dx,
+\end{equation}
+
+where
+
+\begin{equation}
+i,j=0,1,\ldots,N-1.
+\end{equation}
+
+The comoving box length is
+
+\begin{equation}
+\Lbox=N\dx.
+\end{equation}
+
+The corresponding computational area is
+
+\begin{equation}
+A_{\mathrm{com}}=\Lbox^2.
+\end{equation}
+
+The discrete scalar field is denoted by
+
+\begin{equation}
+\phi_{i,j}^{n}
+=
+\phi(x_i,y_j,t_n).
+\end{equation}
+
+Periodic boundary conditions are implemented
+through modular lattice indexing,
+
+\begin{align}
+\phi_{i+N,j}^{n}&=\phi_{i,j}^{n},\\
+\phi_{i,j+N}^{n}&=\phi_{i,j}^{n}.
+\end{align}
+
+This prescription eliminates physical
+boundary surfaces while introducing a
+finite periodic computational volume.
+
+\subsection{Finite-difference Laplacian}
+
+Spatial derivatives are approximated using
+second-order centered finite differences
+\cite{LeVeque2007}.
+
+In one spatial dimension,
+
+\begin{equation}
+\frac{\partial^2\phi}{\partial x^2}
+=
+\frac{
+\phi_{i+1}-2\phi_i+\phi_{i-1}
+}{
+\dx^2
+}
++
+\mathcal{O}(\dx^2).
+\end{equation}
+
+In two dimensions, the five-point discrete
+Laplacian is
+
+\begin{align}
+(\nabla_h^2\phi)_{i,j}
+=
+\frac{1}{\dx^2}
+\big[
+&\phi_{i+1,j}
++\phi_{i-1,j}
+\nonumber\\
+&+\phi_{i,j+1}
++\phi_{i,j-1}
+-4\phi_{i,j}
+\big].
+\label{eq:discrete_laplacian}
+\end{align}
+
+For sufficiently smooth fields,
+
+\begin{equation}
+\nabla_h^2\phi
+=
+\nabla^2\phi
++
+\mathcal{O}(\dx^2).
+\end{equation}
+
+The finite-difference operator is applied
+with periodic index wrapping in both
+spatial directions.
+
+\subsection{Semidiscrete canonical equations}
+
+Introducing the canonical momentum
+
+\begin{equation}
+P=a^3\dot{\phi},
+\end{equation}
+
+the spatially discretized evolution
+equations become
+
+\begin{align}
+\dot{\phi}_{i,j}
+&=
+a^{-3}P_{i,j},
+\\
+\dot{P}_{i,j}
+&=
+a(\nabla_h^2\phi)_{i,j}
+-
+a^3V'(\phi_{i,j}).
+\end{align}
+
+Define the discrete canonical force
+
+\begin{equation}
+F_h(\phi,t)
+=
+a(t)\nabla_h^2\phi
+-
+a^3(t)V'(\phi).
+\label{eq:discrete_force}
+\end{equation}
+
+The resulting equations constitute a
+coupled system of ordinary differential
+equations in time.
+
+\subsection{Canonical kick--drift--kick integration}
+
+The cosmological field solver employs
+a second-order kick--drift--kick
+integration procedure.
+
+Let
+
+\begin{equation}
+t_n=n\dt,
+\end{equation}
+
+and define
+
+\begin{equation}
+a_{n+1/2}
+=
+a(t_n+\dt/2).
+\end{equation}
+
+The first half-step momentum update is
+
+\begin{equation}
+\boxed{
+P^{n+1/2}
+=
+P^n
++
+\frac{\dt}{2}
+F_h(\phi^n,t_n).
+}
+\label{eq:first_kick}
+\end{equation}
+
+The scalar field is then advanced
+through the drift step,
+
+\begin{equation}
+\boxed{
+\phi^{n+1}
+=
+\phi^n
++
+\frac{\dt}{a_{n+1/2}^3}
+P^{n+1/2}.
+}
+\label{eq:drift}
+\end{equation}
+
+Finally, the momentum is advanced
+through the second half-step,
+
+\begin{equation}
+\boxed{
+P^{n+1}
+=
+P^{n+1/2}
++
+\frac{\dt}{2}
+F_h(\phi^{n+1},t_{n+1}).
+}
+\label{eq:second_kick}
+\end{equation}
+
+The physical field velocity is
+reconstructed from
+
+\begin{equation}
+\dot{\phi}^{n+1}
+=
+\frac{P^{n+1}}{a_{n+1}^3}.
+\end{equation}
+
+The explicit appearance of the
+scale factor at the beginning,
+midpoint, and end of each step
+accounts for the time dependence
+of the prescribed background.
+
+For smooth solutions and sufficiently
+small time steps, the expected global
+temporal error is
+
+\begin{equation}
+\epsilon_t=\mathcal{O}(\dt^2).
+\end{equation}
+
+The scheme reduces to the conventional
+kick--drift--kick method in the
+Minkowski limit.
+
+\subsection{Linear numerical stability}
+
+For a linearized massless field in a
+nonexpanding background, the Fourier
+eigenvalue of the discrete Laplacian is
+
+\begin{align}
+\widehat{\nabla_h^2}
+=
+-\frac{4}{\dx^2}
+\bigg[
+&\sin^2\left(\frac{k_x\dx}{2}\right)
+\nonumber\\
+&+
+\sin^2\left(\frac{k_y\dx}{2}\right)
+\bigg].
+\end{align}
+
+The largest discrete wave frequency is
+
+\begin{equation}
+\omega_{\max}
+=
+\frac{2\sqrt{2}}{\dx}.
+\end{equation}
+
+For the standard leapfrog oscillator
+update, linear stability requires
+
+\begin{equation}
+\omega_{\max}\dt\leq2.
+\end{equation}
+
+Thus, the massless two-dimensional
+reference problem satisfies
+
+\begin{equation}
+\frac{\dt}{\dx}
+\leq
+\frac{1}{\sqrt{2}}.
+\end{equation}
+
+The implementation adopts a more
+conservative time-step restriction,
+
+\begin{equation}
+\boxed{
+\frac{\dt}{\dx}\leq0.4.
+}
+\end{equation}
+
+This restriction is a practical
+numerical safeguard rather than a
+universal stability guarantee.
+
+Nonlinear potential curvature,
+field amplitudes, and rapidly varying
+backgrounds can introduce additional
+time scales that must be resolved.
+
+\subsection{Physical wall resolution}
+
+The characteristic static wall width
+is
+
+\begin{equation}
+\delta_{\mathrm{w}}
+=
+\frac{\sqrt{2}}{\sqrt{\lambda}v}.
+\end{equation}
+
+The physical grid spacing evolves as
+
+\begin{equation}
+\dx_{\mathrm{phys}}(t)
+=
+a(t)\dx.
+\end{equation}
+
+The ratio
+
+\begin{equation}
+\boxed{
+N_{\mathrm{wall}}(t)
+=
+\frac{\delta_{\mathrm{w}}}{a(t)\dx}
+}
+\label{eq:wall_resolution}
+\end{equation}
+
+estimates the number of grid spacings
+across the characteristic wall-width
+parameter.
+
+As the universe expands, this ratio
+decreases for a fixed comoving lattice.
+
+Consequently, simulations that initially
+resolve domain wall profiles may become
+underresolved at later times.
+
+This limitation is particularly relevant
+to comparisons involving de Sitter
+expansion.
+
+The resolution ratio is therefore
+monitored alongside physical observables.
+
+\subsection{Stochastic initial conditions}
+
+For symmetry-breaking simulations,
+the scalar field is initialized close
+to the symmetric configuration,
+
+\begin{equation}
+\phi(\bm{x},0)
+=
+A_{\mathrm{rms}}\,g(\bm{x}),
+\end{equation}
+
+where $g$ is a normalized spatially
+correlated Gaussian random field.
+
+The initial fluctuations are constructed
+by filtering a random field in Fourier
+space using a Gaussian window of the form
+
+\begin{equation}
+W(k)
+=
+\exp\left(
+-\frac{k^2\ell_0^2}{2}
+\right),
+\end{equation}
+
+where $\ell_0$ controls the initial
+correlation scale.
+
+The resulting field is rescaled to
+the prescribed root-mean-square
+amplitude,
+
+\begin{equation}
+\sqrt{\avg{\phi^2}}
+=
+A_{\mathrm{rms}}.
+\end{equation}
+
+Unless otherwise specified, the initial
+physical field velocity is set to zero,
+
+\begin{equation}
+\dot{\phi}(\bm{x},0)=0.
+\end{equation}
+
+Fixed random seeds are used to ensure
+reproducibility and to permit controlled
+comparisons between cosmological
+backgrounds.
+
+\subsection{Discrete energy diagnostics}
+
+The kinetic energy density is evaluated
+using the reconstructed field velocity,
+
+\begin{equation}
+K_h
+=
+\frac{1}{2N^2}
+\sum_{i,j}
+\frac{P_{i,j}^2}{a^6}.
+\end{equation}
+
+A periodic forward-difference gradient
+provides an energy expression compatible
+with the centered discrete Laplacian,
+
+\begin{align}
+G_h
+=
+\frac{1}{2a^2N^2}
+\sum_{i,j}
+\bigg[
+&
+\left(
+\frac{\phi_{i+1,j}-\phi_{i,j}}{\dx}
+\right)^2
+\nonumber\\
++
+&
+\left(
+\frac{\phi_{i,j+1}-\phi_{i,j}}{\dx}
+\right)^2
+\bigg].
+\end{align}
+
+The potential energy density is
+
+\begin{equation}
+U_h
+=
+\frac{1}{N^2}
+\sum_{i,j}V(\phi_{i,j}).
+\end{equation}
+
+The total averaged discrete energy
+density is
+
+\begin{equation}
+\rho_h=K_h+G_h+U_h.
+\end{equation}
+
+The expected cosmological energy loss
+rate is
+
+\begin{equation}
+\mathcal{L}_E(t)
+=
+6HK_h+2HG_h.
+\end{equation}
+
+The accumulated energy loss is
+approximated using trapezoidal
+quadrature,
+
+\begin{align}
+I_E^{n+1}
+=
+I_E^n
++
+\frac{\dt}{2}
+\left(
+\mathcal{L}_E^n+
+\mathcal{L}_E^{n+1}
+\right).
+\end{align}
+
+The discrete energy-balance residual
+is then
+
+\begin{equation}
+R_E^n
+=
+\rho_h^n-\rho_h^0+I_E^n.
+\end{equation}
+
+The integration procedure tracks
+the maximum absolute residual,
+including intermediate time steps
+between stored field snapshots.
+
+\subsection{Numerical convergence}
+
+Numerical solutions are compared
+against analytical or higher-resolution
+reference solutions.
+
+For two field configurations
+defined on a common lattice, the
+root-mean-square error is
+
+\begin{equation}
+\epsilon_{\mathrm{RMS}}
+=
+\sqrt{
+\frac{1}{N^2}
+\sum_{i,j}
+\left(
+\phi_{i,j}
+-
+\phi_{i,j}^{\mathrm{ref}}
+\right)^2
+}.
+\end{equation}
+
+If the leading discretization
+error obeys
+
+\begin{equation}
+\epsilon(h)\propto h^p,
+\end{equation}
+
+then
+
+\begin{equation}
+\ln\epsilon
+=
+p\ln h+C.
+\end{equation}
+
+The convergence order $p$ is
+estimated through linear regression
+in logarithmic coordinates.
+
+Separate refinement experiments
+are conducted in time and space
+to distinguish the respective
+discretization errors.
+
+\subsection{Software implementation}
+
+The computational framework is
+implemented in Python using
+array-based numerical operations,
+compiled numerical kernels,
+scientific visualization, and
+automated verification.
+
+The reusable scientific package
+separates the following numerical
+components:
+
+\begin{itemize}
+
+\item Scalar potentials.
+
+\item Analytical topological solitons.
+
+\item Cosmological backgrounds.
+
+\item Canonical field integrators.
+
+\item Computational topology.
+
+\item Spatial correlations.
+
+\item Initial-condition generation.
+
+\item Numerical diagnostics.
+
+\end{itemize}
+
+The associated package initializer,
+computational notebooks, standalone
+examples, and automated test suite
+provide complementary interfaces
+for reproducing and verifying
+the numerical experiments.
+
+Implementation details and exported
+numerical data accompany the public
+code repository.

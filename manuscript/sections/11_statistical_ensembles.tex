@@ -1,0 +1,446 @@
+
+\section{Statistical Ensembles and Parameter Sensitivity}
+\label{sec:statistical_ensembles}
+
+Individual stochastic field
+realizations may exhibit
+substantial variation in
+domain morphology and
+network evolution.
+
+Statistical ensembles are
+therefore used to examine
+the robustness of selected
+observables under changes
+in initial conditions and
+background parameters.
+
+\subsection{Ensemble configuration}
+
+The ensemble calculations
+employ a finer spatial
+resolution than the
+principal cosmological
+background comparison.
+
+The computational parameters
+are
+
+\begin{align}
+N&=128,\\
+\dx&=0.25,\\
+\Lbox&=32,\\
+\dt&=0.03125,\\
+t_f&=30.
+\end{align}
+
+The baseline parameters
+for expanding backgrounds are
+
+\begin{align}
+H_0&=0.02,\\
+A_{\mathrm{rms}}&=0.02,\\
+\ell_0&=1.
+\end{align}
+
+Five random seeds are
+used for each of ten
+parameter configurations.
+
+The ensemble therefore
+contains fifty numerical
+realizations.
+
+\subsection{Statistical estimators}
+
+For an observable $X$
+measured over $n$
+realizations, the sample
+mean is
+
+\begin{equation}
+\bar{X}
+=
+\frac{1}{n}
+\sum_{i=1}^{n}X_i.
+\end{equation}
+
+The unbiased sample
+variance is
+
+\begin{equation}
+s_X^2
+=
+\frac{1}{n-1}
+\sum_{i=1}^{n}
+(X_i-\bar{X})^2.
+\end{equation}
+
+The standard error of
+the mean is
+
+\begin{equation}
+\operatorname{SEM}(X)
+=
+\frac{s_X}{\sqrt{n}}.
+\end{equation}
+
+The reported uncertainties
+characterize the variation
+among the selected stochastic
+realizations.
+
+They do not incorporate
+all numerical, modeling,
+or finite-volume uncertainties.
+
+\subsection{Background-dependent ensemble results}
+
+The baseline background
+comparison is summarized in
+Table~\ref{tab:background_ensemble}.
+
+\begin{table*}[htbp]
+\centering
+\caption{
+Final ensemble-averaged physical wall
+densities and spectral lengths for
+the four baseline backgrounds.
+Uncertainties represent standard
+errors of the mean over five realizations.
+}
+\label{tab:background_ensemble}
+
+\begin{tabular}{lccc}
+\toprule
+Background &
+$\Dphys$ &
+$\xiphys$ &
+Minimum wall resolution\\
+\midrule
+
+Minkowski
+& $0.04763\pm0.01120$
+& $1.56515\pm0.20935$
+& $5.657$\\
+
+Radiation
+& $0.04671\pm0.00347$
+& $4.17437\pm0.22778$
+& $3.814$\\
+
+Matter
+& $0.04504\pm0.00271$
+& $4.38014\pm0.22712$
+& $3.688$\\
+
+de Sitter
+& $0.03521\pm0.00204$
+& $5.52914\pm0.19630$
+& $3.105$\\
+
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Among the investigated
+baseline configurations,
+the de Sitter ensemble
+exhibits the largest
+mean physical spectral
+length and the lowest
+mean physical wall density.
+
+The Minkowski ensemble
+exhibits a substantially
+smaller physical spectral
+length.
+
+These comparisons include
+the direct geometrical
+effects of expansion.
+
+They should not be
+interpreted as measurements
+of intrinsic domain
+coarsening alone.
+
+\subsection{Sensitivity to expansion rate}
+
+The radiation-dominated
+background is additionally
+examined using
+
+\begin{equation}
+H_0\in\{0.01,0.02,0.04\}.
+\end{equation}
+
+The resulting final
+ensemble means are
+
+\begin{table}[htbp]
+\centering
+\caption{
+Radiation-background sensitivity
+to the initial Hubble parameter.
+}
+\label{tab:hubble_sensitivity}
+
+\begin{tabular}{ccc}
+\toprule
+$H_0$ & $\Dphys$ & $\xiphys$\\
+\midrule
+
+$0.01$
+& $0.04945$
+& $3.29515$\\
+
+$0.02$
+& $0.04671$
+& $4.17437$\\
+
+$0.04$
+& $0.04078$
+& $5.28667$\\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+The selected simulations
+show increasing physical
+spectral length with
+increasing initial
+expansion rate.
+
+The mean physical wall
+density decreases over
+the same parameter range.
+
+Because the physical
+observables include
+scale-factor conversions,
+these trends contain
+both geometrical dilution
+and dynamical contributions.
+
+\subsection{Initial fluctuation amplitude}
+
+The radiation-background
+calculations examine
+initial fluctuation amplitudes
+
+\begin{equation}
+A_{\mathrm{rms}}
+\in\{0.01,0.02,0.04\}.
+\end{equation}
+
+The measured ensemble
+means are
+
+\begin{table}[htbp]
+\centering
+\caption{
+Sensitivity to the initial
+fluctuation amplitude.
+}
+\label{tab:amplitude_sensitivity}
+
+\begin{tabular}{ccc}
+\toprule
+$A_{\mathrm{rms}}$ & $\Dphys$ & $\xiphys$\\
+\midrule
+
+$0.01$ & $0.04571$ & $4.14317$\\
+$0.02$ & $0.04671$ & $4.17437$\\
+$0.04$ & $0.04742$ & $4.09297$\\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+Within this limited
+amplitude range,
+the changes in the
+final ensemble means
+are relatively modest.
+
+The result does not
+exclude a stronger
+dependence at different
+times or for broader
+initial-condition
+variations.
+
+\subsection{Initial correlation scale}
+
+The initial smoothing
+scale is varied over
+
+\begin{equation}
+\ell_0\in\{0.5,1,2\}.
+\end{equation}
+
+The resulting ensemble
+means are
+
+\begin{table}[htbp]
+\centering
+\caption{
+Sensitivity to the initial
+Gaussian smoothing scale.
+}
+\label{tab:smoothing_sensitivity}
+
+\begin{tabular}{ccc}
+\toprule
+$\ell_0$ & $\Dphys$ & $\xiphys$\\
+\midrule
+
+$0.5$ & $0.04664$ & $4.22218$\\
+$1.0$ & $0.04671$ & $4.17437$\\
+$2.0$ & $0.04135$ & $4.30376$\\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+These results characterize
+sensitivity within the
+selected numerical setup
+rather than demonstrating
+independence from the
+initial fluctuation spectrum.
+
+\subsection{Paired-seed comparisons}
+
+Because corresponding
+configurations use matched
+random seeds, paired
+differences can reduce
+variability associated
+with stochastic initial
+conditions.
+
+For an observable $X$,
+define
+
+\begin{equation}
+\Delta X_i
+=
+X_i^{\mathrm{case}}
+-
+X_i^{\mathrm{baseline}}.
+\end{equation}
+
+The mean paired difference is
+
+\begin{equation}
+\overline{\Delta X}
+=
+\frac{1}{n}
+\sum_{i=1}^n\Delta X_i.
+\end{equation}
+
+Relative to the
+radiation baseline,
+the mean physical
+spectral-length difference
+for the de Sitter case is
+
+\begin{equation}
+\overline{\Delta\xiphys}
+=
+1.3548\pm0.0449.
+\end{equation}
+
+For the Minkowski case,
+
+\begin{equation}
+\overline{\Delta\xiphys}
+=
+-2.6092\pm0.1025.
+\end{equation}
+
+The corresponding
+strong-expansion
+radiation comparison gives
+
+\begin{equation}
+\overline{\Delta\xiphys}
+=
+1.1123\pm0.1523.
+\end{equation}
+
+These paired comparisons
+describe systematic
+differences within
+the investigated ensemble.
+
+Given the small sample
+size, they are not used
+to establish universal
+statistical relationships.
+
+\subsection{Numerical quality of the ensembles}
+
+Across the fifty
+ensemble realizations,
+the largest recorded
+normalized energy-balance
+error is approximately
+
+\begin{equation}
+2.45\times10^{-4}.
+\end{equation}
+
+The smallest characteristic
+wall-resolution ratio
+among the ten parameter
+configurations is
+approximately $3.07$.
+
+The ensemble simulations
+therefore provide improved
+characteristic wall
+resolution relative to
+the coarser principal
+cosmological comparison.
+
+Nevertheless, the
+finite resolution and
+reduced computational
+volume remain relevant
+limitations.
+
+\subsection{Interpretation}
+
+The ensemble calculations
+demonstrate measurable
+differences among the
+prescribed expansion
+histories.
+
+They also show how paired
+stochastic realizations
+can be used to investigate
+parameter sensitivity.
+
+The results support a
+comparative numerical
+framework rather than
+a definitive statistical
+description of realistic
+cosmological domain wall
+networks.
+\begin{figure*}[tbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {53_ensemble_parameter_sensitivity.pdf}
+    \caption{
+    Statistical ensemble comparisons examining
+    cosmological expansion and stochastic
+    initial-condition parameter sensitivity.
+    }
+    \label{fig:ensemble_sensitivity}
+\end{figure*}

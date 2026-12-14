@@ -1,0 +1,239 @@
+
+\documentclass[
+    aps,
+    prd,
+    reprint,
+    amsmath,
+    amssymb,
+    superscriptaddress,
+    nofootinbib,
+    longbibliography
+]{revtex4-2}
+
+% =====================================================
+% PACKAGES
+% =====================================================
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\graphicspath{{figures/}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% =====================================================
+% MATHEMATICAL COMMANDS
+% =====================================================
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+
+\newcommand{\phidot}{\dot{\phi}}
+\newcommand{\phiddot}{\ddot{\phi}}
+
+\newcommand{\dx}{\Delta x}
+\newcommand{\dt}{\Delta t}
+
+\newcommand{\avg}[1]{
+    \left\langle #1 \right\rangle
+}
+
+\newcommand{\Lbox}{L_{\mathrm{box}}}
+
+\newcommand{\Dcom}{
+    \mathcal{D}_{\mathrm{com}}
+}
+
+\newcommand{\Dphys}{
+    \mathcal{D}_{\mathrm{phys}}
+}
+
+\newcommand{\xicom}{
+    \xi_{\mathrm{com}}
+}
+
+\newcommand{\xiphys}{
+    \xi_{\mathrm{phys}}
+}
+
+% =====================================================
+% DOCUMENT
+% =====================================================
+
+\begin{document}
+
+\title{
+Non-Equilibrium Scalar Field Dynamics
+and Topological Defect Formation in
+Expanding Cosmological Backgrounds
+}
+
+\author{Amir Isaac Theodile}
+
+\affiliation{
+Binghamton University,
+State University of New York,
+Binghamton, New York, USA
+}
+
+\date{\today}
+
+% =====================================================
+% ABSTRACT
+% =====================================================
+
+
+\begin{abstract}
+
+We develop a reproducible computational framework
+for investigating nonlinear classical scalar field
+dynamics, spontaneous symmetry breaking, and
+topological defect formation in prescribed
+cosmological backgrounds.
+
+The framework combines analytical soliton
+solutions, finite-difference spatial
+discretization, canonical time integration,
+Fourier-space statistics, and periodic
+computational topology.
+
+Finite-rate symmetry-breaking quenches yield
+effective spectral-length and lattice
+wall-density scaling exponents of
+$0.2931\pm0.0379$ and
+$-0.3220\pm0.0306$, respectively.
+Geometric contour reconstruction gives a
+corresponding wall-density exponent of
+$-0.3197\pm0.0299$.
+These measurements are broadly compatible
+with relativistic mean-field reference
+scaling within the investigated parameter range.
+
+Comparative numerical experiments examine
+Minkowski, radiation-dominated,
+matter-dominated, and de Sitter backgrounds.
+A fifty-realization statistical ensemble
+characterizes sensitivity to cosmological
+expansion and stochastic initial conditions.
+
+Smooth-field numerical benchmarks yield
+effective temporal and spatial convergence
+orders of $2.0451$ and $2.2398$,
+consistent with the intended second-order
+discretization.
+
+The resulting framework integrates
+analytical physics, numerical verification,
+geometric measurements, computational
+topology, and reproducible scientific
+software.
+
+The conclusions remain restricted to
+classical scalar fields, prescribed
+background expansion, planar spatial
+reduction, and finite computational
+resolution.
+
+\end{abstract}
+\keywords{
+Classical scalar fields,
+topological defects,
+domain walls,
+Kibble--Zurek mechanism,
+computational cosmology,
+numerical methods,
+computational topology
+}
+
+\maketitle
+
+% =====================================================
+% MANUSCRIPT SECTIONS
+% =====================================================
+
+
+
+\input{sections/01_introduction}
+\input{sections/02_theoretical_framework}
+\input{sections/03_topological_solitons}
+\input{sections/04_numerical_methods}
+\input{sections/05_nonlinear_dynamics}
+\input{sections/06_kibble_zurek}
+\input{sections/07_computational_topology}
+\input{sections/08_cosmological_expansion}
+\input{sections/09_spatial_correlations}
+\input{sections/10_network_scaling}
+\input{sections/11_statistical_ensembles}
+\input{sections/12_numerical_verification}
+\input{sections/13_discussion}
+\input{sections/14_conclusion}
+
+\appendix
+\input{sections/15_appendices}
+
+% =====================================================
+% DATA AND CODE AVAILABILITY
+% =====================================================
+
+
+\section*{Code and Data Availability}
+
+The computational framework, Jupyter notebooks,
+scientific Python modules, numerical datasets,
+visualizations, automated tests, and standalone
+simulation examples associated with this
+investigation are available through the public
+repository
+
+\begin{center}
+\href{
+https://github.com/amirtheodile07/cosmological-field-dynamics
+}{
+\texttt{cosmological-field-dynamics}
+}
+\end{center}
+
+The repository contains the numerical parameters,
+initial-condition prescriptions, random seeds,
+and exported diagnostic datasets required
+to reproduce the reported computational
+experiments.
+
+\section*{Research and Computational Assistance}
+
+This work was conducted as an independent
+computational physics investigation.
+
+AI-assisted tools were used in the development
+of scientific code, mathematical exposition,
+documentation, and manuscript preparation.
+
+The resulting calculations, implementation,
+and interpretation require author verification,
+and responsibility for the final scientific
+content remains with the author.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+
+% =====================================================
+% BIBLIOGRAPHY
+% =====================================================
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}

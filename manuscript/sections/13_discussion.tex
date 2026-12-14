@@ -1,0 +1,375 @@
+
+\section{Discussion}
+\label{sec:discussion}
+
+The present investigation combines
+analytical scalar field theory,
+nonlinear numerical evolution,
+computational topology,
+cosmological background dynamics,
+and statistical analysis.
+
+The resulting framework provides
+a reproducible environment for
+examining the formation and
+evolution of classical
+topological defects.
+
+\subsection{Analytical and numerical consistency}
+
+The analytical kink solutions
+provide reference configurations
+with known tension, width,
+topological charge, and
+linear fluctuation spectrum.
+
+Numerical refinement of the
+fluctuation operator reproduces
+the continuum translation and
+shape-mode eigenvalues.
+
+The smooth-field integration
+benchmarks also exhibit
+effective convergence orders
+consistent with the intended
+second-order discretization.
+
+These results support the
+mathematical consistency
+of the numerical framework
+within the tested regimes.
+
+\subsection{Non-equilibrium symmetry breaking}
+
+The quench experiments
+produce positive characteristic
+length exponents and negative
+wall-density exponents.
+
+Temporal refinement leaves
+the fitted exponents
+relatively unchanged.
+
+The geometric wall-density
+estimator also yields a
+similar exponent to the
+lattice-based estimator.
+
+These comparisons suggest
+that the observed finite-rate
+scaling is not solely
+a consequence of the
+selected time step or
+wall-counting convention.
+
+The measured exponents
+remain broadly compatible
+with mean-field
+Kibble--Zurek reference
+behavior.
+
+However, the restricted
+parameter range and
+operational formation
+criterion limit stronger
+conclusions.
+
+\subsection{Geometric and topological information}
+
+The circular-interface
+benchmark demonstrates
+that direct lattice
+wall counting introduces
+an orientation-dependent
+systematic bias.
+
+Geometric contour
+reconstruction substantially
+reduces this bias
+for smooth interfaces.
+
+Connected components,
+Euler characteristics,
+and Betti numbers
+provide additional
+information not contained
+in a single density
+observable.
+
+The combination of
+geometric and topological
+diagnostics is therefore
+useful for characterizing
+periodic scalar field
+configurations.
+
+\subsection{Influence of cosmological expansion}
+
+The baseline cosmological
+ensembles exhibit
+background-dependent
+differences in physical
+spectral lengths and
+wall densities.
+
+The prescribed expansion
+affects the field
+through both Hubble damping
+and the conversion between
+physical and comoving
+coordinates.
+
+The de Sitter background
+produces a larger final
+mean physical spectral
+length than the other
+baseline cases examined.
+
+This result is restricted
+to the selected scalar
+potential, initial-condition
+ensemble, simulation
+duration, and prescribed
+background parameters.
+
+It should not be interpreted
+as a universal prediction
+for realistic cosmological
+domain wall populations.
+
+\subsection{Classical field approximation}
+
+The investigation treats
+the scalar field
+classically.
+
+Quantum fluctuations,
+quantum particle production,
+and renormalization effects
+are not included.
+
+The stochastic initial
+conditions provide
+controlled classical
+perturbations rather
+than a first-principles
+quantum initial state.
+
+\subsection{Prescribed background approximation}
+
+The FLRW scale factor
+is specified independently
+of the scalar field.
+
+A self-consistent
+gravitational calculation
+would require solving
+the Einstein equations,
+
+\begin{equation}
+G_{\mu\nu}
++
+\Lambda g_{\mu\nu}
+=
+8\pi G T_{\mu\nu},
+\end{equation}
+
+together with the scalar
+field equation and any
+additional matter content.
+
+For an approximately
+homogeneous and isotropic
+effective description,
+the corresponding
+Friedmann relation is
+
+\begin{equation}
+H^2
+=
+\frac{8\pi G}{3}
+\rho_{\mathrm{tot}}
++
+\frac{\Lambda}{3}.
+\end{equation}
+
+Such gravitational
+backreaction is excluded
+from the present
+simulations.
+
+Consequently, the
+background scale factor
+does not respond to
+the energy stored in
+the scalar field or
+its domain walls.
+
+\subsection{Dimensional reduction}
+
+The cosmological
+simulations evolve
+two-dimensional field
+configurations embedded
+in a three-dimensional
+expanding geometry.
+
+This reduction preserves
+a variety of nonlinear
+field and domain
+formation phenomena.
+
+It excludes the full
+curvature, intersections,
+and morphology of
+three-dimensional
+domain wall surfaces.
+
+Extension to three
+computational spatial
+dimensions is required
+before direct comparisons
+with fully three-dimensional
+network simulations.
+
+\subsection{Finite-volume limitations}
+
+Periodic boundaries
+eliminate open
+computational edges
+but restrict the
+available long-wavelength
+modes.
+
+The smallest nonzero
+comoving wavenumber is
+
+\begin{equation}
+k_{\min}
+=
+\frac{2\pi}{\Lbox}.
+\end{equation}
+
+As domain sizes
+approach a substantial
+fraction of the box
+length, periodicity
+and finite-volume
+effects may become
+important.
+
+The nine-run
+finite-volume study
+provides an initial
+assessment but does
+not establish full
+volume independence.
+
+\subsection{Resolution of expanding walls}
+
+The physical grid
+spacing increases with
+the cosmological scale
+factor.
+
+A fixed comoving
+lattice therefore
+gradually loses
+resolution of a wall
+with approximately fixed
+physical thickness.
+
+Although the smooth-field
+benchmarks exhibit
+second-order convergence,
+this does not ensure
+convergence of late-time
+nonlinear wall
+configurations.
+
+Higher-resolution
+simulations or adaptive
+numerical techniques
+would provide useful
+extensions.
+
+\subsection{Statistical limitations}
+
+The cosmological
+ensembles contain
+five stochastic
+realizations per
+parameter configuration.
+
+The resulting standard
+errors characterize
+the observed realization
+variability but cannot
+fully quantify
+distributional or
+systematic uncertainty.
+
+Larger ensembles would
+permit improved
+uncertainty estimates,
+robustness testing,
+and examination of
+rare configurations.
+
+\subsection{Future investigations}
+
+Potential extensions
+of the computational
+framework include
+
+\begin{enumerate}
+
+\item Fully three-dimensional
+      scalar field evolution.
+
+\item Larger stochastic
+      ensembles and expanded
+      quench-rate ranges.
+
+\item Independent high-resolution
+      nonlinear convergence
+      experiments.
+
+\item Adaptive spatial
+      resolution of domain
+      wall profiles.
+
+\item Systematic investigation
+      of dynamic scaling
+      and Porod behavior.
+
+\item Scalar field models
+      with more general
+      vacuum manifolds.
+
+\item Coupled scalar fields
+      and multiple
+      symmetry-breaking
+      sectors.
+
+\item Self-consistent
+      gravitational
+      backreaction.
+
+\item Comparison with
+      independent published
+      numerical benchmarks.
+
+\end{enumerate}
+
+These extensions would
+allow the framework to
+address broader questions
+in nonlinear field theory
+and early-universe
+cosmology.
+
+The present work
+establishes a verified
+starting point for
+such investigations.

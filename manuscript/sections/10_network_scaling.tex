@@ -1,0 +1,265 @@
+
+\section{Defect Network Scaling}
+\label{sec:network_scaling}
+
+Following symmetry breaking,
+domain walls evolve through
+curvature-driven motion,
+interactions, annihilation,
+and cosmological expansion.
+
+The resulting network may
+develop characteristic
+length scales that vary
+with cosmic time.
+
+\subsection{Characteristic scaling laws}
+
+A general phenomenological
+scaling ansatz is
+
+\begin{align}
+\xi(t)&=A_\xi t^p,\\
+\mathcal{D}(t)&=A_D t^{-q}.
+\end{align}
+
+If the wall network is
+described by a single
+characteristic domain scale,
+one expects approximately
+
+\begin{equation}
+\mathcal{D}\propto\xi^{-1},
+\end{equation}
+
+and therefore
+
+\begin{equation}
+p\simeq q.
+\end{equation}
+
+However, this relationship
+need not hold during
+transient evolution or
+when multiple physical
+length scales contribute
+to the observables.
+
+\subsection{Geometrical dilution}
+
+The physical and comoving
+observables satisfy
+
+\begin{align}
+\Dphys&=\frac{\Dcom}{a},\\
+\xiphys&=a\xicom.
+\end{align}
+
+Taking logarithmic derivatives,
+
+\begin{align}
+\frac{\dd\ln\Dphys}{\dd\ln t}
+&=
+\frac{\dd\ln\Dcom}{\dd\ln t}
+-Ht,
+\\
+\frac{\dd\ln\xiphys}{\dd\ln t}
+&=
+\frac{\dd\ln\xicom}{\dd\ln t}
++Ht.
+\end{align}
+
+These relations show that
+apparent physical scaling
+can result partly from
+background expansion even
+when the corresponding
+comoving structure changes
+only weakly.
+
+For this reason, both
+physical and comoving
+observables are retained
+in the numerical analysis.
+
+\subsection{Scale-invariant combinations}
+
+A useful dimensionless
+diagnostic is the product
+
+\begin{equation}
+\mathcal{Q}(t)
+=
+\mathcal{D}(t)\xi(t).
+\end{equation}
+
+Because the cosmological
+conversion factors cancel,
+
+\begin{equation}
+\boxed{
+\Dphys\xiphys
+=
+\Dcom\xicom.
+}
+\end{equation}
+
+If both quantities track
+a single characteristic
+network scale, this product
+may approach a relatively
+constant value.
+
+However, variations can
+also result from the
+different physical content
+of geometric and spectral
+observables.
+
+\subsection{Time-window dependence}
+
+Effective scaling exponents
+are estimated from
+logarithmic regressions over
+selected temporal intervals.
+
+For example,
+
+\begin{equation}
+\ln\xi
+=
+p_{\mathrm{eff}}\ln t+C.
+\end{equation}
+
+The principal analysis
+considers fitting windows
+beginning at
+
+\begin{equation}
+t_{\min}\in\{15,25,35\},
+\end{equation}
+
+with a maximum available
+time of $60$.
+
+This procedure tests
+whether inferred slopes
+depend strongly on the
+chosen analysis window.
+
+The resulting exponents
+are descriptive finite-time
+measurements rather than
+asymptotic critical
+exponents.
+
+\subsection{Resolution-filtered analysis}
+
+The characteristic wall
+resolution is monitored
+using
+
+\begin{equation}
+N_{\mathrm{wall}}
+=
+\frac{\delta_{\mathrm{w}}}{a\dx}.
+\end{equation}
+
+A supplementary analysis
+restricts selected scaling
+fits to configurations
+satisfying
+
+\begin{equation}
+N_{\mathrm{wall}}\geq2.
+\end{equation}
+
+This criterion is an
+operational resolution
+filter.
+
+It should not be interpreted
+as demonstrating full
+convergence of the
+wall profile.
+
+For the principal
+cosmological configurations,
+expansion causes the
+resolution ratio to
+decrease with time.
+
+Late-time fit intervals
+may therefore contain
+insufficient adequately
+resolved samples.
+
+\subsection{Spectral and geometric observables}
+
+The geometric wall density
+directly measures the
+reconstructed zero-level
+set.
+
+The spectral length instead
+depends on the complete
+distribution of connected
+field power.
+
+These observables need not
+exhibit identical scaling
+because scalar oscillations
+and radiative excitations
+can modify the spectrum
+without proportionally
+changing the wall geometry.
+
+The comparison of raw-field,
+smoothed-field, and
+sign-field spectra provides
+an additional diagnostic
+of this distinction.
+
+\subsection{Interpretation}
+
+The stored cosmological
+field histories exhibit
+finite-time evolution of
+both geometric and
+spectral network measures.
+
+The observed behavior
+depends on the background
+expansion history and on
+the chosen characteristic
+length estimator.
+
+The principal simulations
+do not establish a unique
+late-time scaling law.
+
+Such a determination would
+require larger computational
+volumes, improved physical
+wall resolution, longer
+integration intervals, and
+statistically independent
+ensembles.
+
+The present calculations
+instead establish a framework
+for systematically testing
+candidate scaling behavior
+while monitoring numerical
+and geometrical limitations.
+\begin{figure*}[tbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {52a_spectral_length_robustness.pdf}
+    \caption{
+    Diagnostic comparison of characteristic
+    spectral lengths constructed from alternative
+    representations of the scalar field.
+    }
+    \label{fig:spectral_robustness}
+\end{figure*}
