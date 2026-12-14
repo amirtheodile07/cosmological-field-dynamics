@@ -1,9 +1,6 @@
 cff-version: 1.2.0
-
 message: "If you use this software, please cite it using the following metadata."
-
 title: "Cosmological Field Dynamics"
-
 type: software
 
 authors:
@@ -20,22 +17,18 @@ url: "https://github.com/amirtheodile07/cosmological-field-dynamics"
 license: MIT
 
 abstract: >
-  An independent reproducible computational physics framework
-  for nonlinear classical scalar field evolution, spontaneous
-  symmetry breaking, topological solitons, non-equilibrium
-  phase transitions, computational topology, statistical
-  ensembles, and defect formation in prescribed cosmological
-  backgrounds.
+  A reproducible computational physics framework for nonlinear
+  classical scalar field dynamics, spontaneous symmetry breaking,
+  topological solitons, non-equilibrium phase transitions,
+  computational topology, statistical ensembles, and defect
+  formation in prescribed cosmological backgrounds.
 
 keywords:
   - theoretical cosmology
   - computational cosmology
   - scalar field theory
-  - classical field theory
-  - spontaneous symmetry breaking
   - topological defects
   - domain walls
-  - topological solitons
   - nonlinear dynamics
   - computational physics
   - computational topology

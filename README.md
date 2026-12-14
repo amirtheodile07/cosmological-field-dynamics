@@ -3,9 +3,8 @@
 ### Non-Equilibrium Scalar Field Dynamics and Topological Defect Formation in Expanding Cosmological Backgrounds
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Scientific Python Tests](https://github.com/amirtheodile07/cosmological-field-dynamics/actions/workflows/tests.yml/badge.svg)](https://github.com/amirtheodile07/cosmological-field-dynamics/actions/workflows/tests.yml)
-[![Version](https://img.shields.io/badge/version-0.1.0-blue)](https://github.com/amirtheodile07/cosmological-field-dynamics/releases)
-[![Research](https://img.shields.io/badge/Research-Computational_Cosmology-darkgreen)](#overview)
+[![Scientific Tests](https://github.com/amirtheodile07/cosmological-field-dynamics/actions/workflows/tests.yml/badge.svg)](https://github.com/amirtheodile07/cosmological-field-dynamics/actions/workflows/tests.yml)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Amir Isaac Theodile**
 
@@ -20,12 +19,12 @@ classical scalar fields, spontaneous symmetry breaking, topological
 solitons, non-equilibrium phase transitions, and defect formation
 in prescribed cosmological backgrounds.
 
-The framework integrates:
+The computational framework integrates:
 
 - Classical and relativistic field theory
 - Nonlinear partial differential equations
 - Finite-difference numerical methods
-- Canonical Hamiltonian integration
+- Canonical time integration
 - Computational topology
 - Fourier-space statistical analysis
 - Stochastic ensemble simulations
@@ -40,37 +39,28 @@ The framework integrates:
 **Non-Equilibrium Scalar Field Dynamics and Topological Defect
 Formation in Expanding Cosmological Backgrounds**
 
-[Read the full scientific manuscript (PDF)](manuscript/cosmological_field_dynamics_manuscript.pdf)
+[Read the full scientific manuscript](manuscript/cosmological_field_dynamics_manuscript.pdf)
 
-[View the complete LaTeX source](manuscript/)
+[View the LaTeX source](manuscript/)
 
 The manuscript contains theoretical derivations, analytical
 benchmarks, computational methods, numerical experiments,
 statistical results, mathematical appendices, and references.
 
-This is an independent technical manuscript and has not
-undergone journal peer review.
+This independent technical manuscript has not undergone
+journal peer review.
 
 ---
 
-## 1. Theoretical Framework
+## Theoretical Framework
 
-The model considers a real scalar field with a spontaneously
-broken discrete symmetry.
-
-The quartic scalar potential is
+The scalar field is governed by a quartic double-well potential.
 
 $$
-V(\phi)=\frac{\lambda}{4}(\phi^2-v^2)^2.
+V(\phi)=\frac{\lambda}{4}(\phi^2-v^2)^2
 $$
 
-The corresponding covariant equation of motion is
-
-$$
-\Box_g\phi-V'(\phi)=0.
-$$
-
-In a spatially flat FLRW spacetime,
+The governing equation in a spatially flat FLRW spacetime is
 
 $$
 \ddot{\phi}+3H\dot{\phi}
@@ -78,13 +68,13 @@ $$
 +\lambda\phi(\phi^2-v^2)=0.
 $$
 
-Introducing canonical momentum,
+The numerical implementation introduces canonical momentum
 
 $$
 P=a^3\dot{\phi},
 $$
 
-gives the coupled evolution equations
+giving the first-order evolution equations
 
 $$
 \dot{\phi}=\frac{P}{a^3},
@@ -94,69 +84,59 @@ $$
 \dot{P}=a\nabla^2\phi-a^3V'(\phi).
 $$
 
-These equations form the basis of the canonical numerical solver.
-
 ![Scalar Potential](figures/01_double_well_potential.png)
 
 ---
 
-## 2. Analytical Topological Solitons
+## Analytical Topological Solitons
 
-The quartic scalar field theory admits exact kink and antikink
-solutions interpolating between disconnected vacuum states.
+The quartic scalar field theory supports analytical kink and
+antikink configurations interpolating between disconnected vacua.
 
 $$
 \phi_K(x)=v\tanh\left(\frac{x-x_0}{\delta_w}\right)
 $$
 
-The characteristic wall width is
-
 $$
-\delta_w=\frac{\sqrt{2}}{\sqrt{\lambda}v}.
+\delta_w=\frac{\sqrt{2}}{\sqrt{\lambda}v}
 $$
 
-The analytical wall tension is
-
 $$
-\sigma_w=\frac{2\sqrt{2\lambda}}{3}v^3.
+\sigma_w=\frac{2\sqrt{2\lambda}}{3}v^3
 $$
 
-For normalized parameters, the analytical reference quantities
-include:
-
-| Quantity | Analytical value |
+| Analytical benchmark | Normalized value |
 |---|---:|
 | Vacuum magnitude | 1 |
-| Potential barrier | 0.25 |
+| Potential barrier | 0.250000 |
 | Vacuum mass | 1.414214 |
-| Characteristic wall width | 1.414214 |
+| Wall width | 1.414214 |
 | Static wall tension | 0.942809 |
-| Internal shape-mode frequency | 1.224745 |
+| Shape-mode frequency | 1.224745 |
 
-![Kink and Antikink Solutions](figures/03_kink_antikink_profiles.png)
+![Kink and Antikink](figures/03_kink_antikink_profiles.png)
 
 ![Kink Stability Spectrum](figures/15_kink_stability_spectrum.png)
 
 ---
 
-## 3. Nonlinear Soliton Dynamics
+## Nonlinear Soliton Dynamics
 
-Numerical experiments examine nonlinear kink-antikink interactions,
-localized field oscillations, relativistic motion, and candidate
+Numerical experiments investigate kink-antikink interactions,
+relativistic motion, internal field oscillations, and candidate
 scattering regimes.
 
-![Kink-Antikink Evolution](figures/12_kink_antikink_spacetime.png)
+![Nonlinear Field Evolution](figures/12_kink_antikink_spacetime.png)
 
-The scattering experiments investigate established soliton physics
+The experiments investigate established nonlinear soliton physics
 without claiming a fully resolved resonance hierarchy.
 
 ---
 
-## 4. Non-Equilibrium Phase Transitions
+## Non-Equilibrium Phase Transitions
 
-Finite-rate symmetry-breaking quenches are used to investigate
-the relationship between quench duration, characteristic
-correlation lengths, and defect densities.
+Finite-rate symmetry-breaking quenches are compared against
+relativistic mean-field Kibble-Zurek reference behavior.
 
 | Observable | Measured exponent |
 |---|---:|
@@ -164,44 +144,39 @@ correlation lengths, and defect densities.
 | Refined lattice wall density | -0.3220 ± 0.0306 |
 | Geometric wall density | -0.3197 ± 0.0299 |
 
-These results are compared against relativistic mean-field
-reference exponents of positive and negative one-third.
-
 ![Quench Scaling](figures/33_scaling_resolution_comparison.png)
 
-The measured exponents are broadly compatible with the reference
-behavior within the tested numerical regime. They do not
+The results are broadly compatible with mean-field reference
+scaling within the investigated parameter range but do not
 establish universal critical exponents.
 
 ---
 
-## 5. Computational Topology
+## Computational Topology
 
-The computational domain has periodic toroidal topology.
-
-The topology and geometry modules implement:
+The numerical framework implements:
 
 - Periodic connected-component analysis
-- Geometric marching-squares contour reconstruction
-- Lattice-based defect detection
-- Euler characteristic
+- Marching-squares contour reconstruction
+- Lattice-based domain wall detection
+- Euler characteristics
 - Betti numbers
 - Connected-domain area distributions
-- Geometric wall-density measurements
+- Geometric defect-density measurements
 
-The Euler-Poincare relation provides a reference consistency check.
+The computational domain possesses periodic toroidal topology.
 
 $$
-\chi=\beta_0-\beta_1+\beta_2.
+\chi=\beta_0-\beta_1+\beta_2
 $$
 
-![Geometric Wall Detection](figures/37_geometric_domain_wall_detection.png)
+![Geometric Scaling](figures/39_geometric_scaling_comparison.png)
 
 ---
 
-## 6. Cosmological Expansion
+## Cosmological Expansion
 
-The numerical framework supports four prescribed backgrounds.
+Four prescribed background histories are investigated.
 
 | Background | Scale factor |
 |---|---|
@@ -213,33 +188,25 @@ The numerical framework supports four prescribed backgrounds.
 Physical and comoving observables are related by
 
 $$
-D_{\mathrm{phys}}=\frac{D_{\mathrm{com}}}{a},
+D_{\mathrm{phys}}=\frac{D_{\mathrm{com}}}{a}
 $$
 
 $$
-\xi_{\mathrm{phys}}=a\xi_{\mathrm{com}}.
+\xi_{\mathrm{phys}}=a\xi_{\mathrm{com}}
 $$
-
-![Cosmological Backgrounds](figures/41_cosmological_backgrounds.png)
 
 ![Cosmological Domain Networks](figures/44_cosmological_domain_networks.png)
 
 ---
 
-## 7. Statistical Ensembles
+## Statistical Ensembles
 
-The cosmological parameter study contains 50 simulations
+The cosmological parameter investigation contains 50 simulations
 across ten parameter configurations.
 
-The ensemble investigates sensitivity to:
-
-- Cosmological background evolution
-- Initial Hubble parameter
-- Initial fluctuation amplitude
-- Initial correlation scale
-- Stochastic field realizations
-
-### Baseline ensemble measurements
+The ensemble examines sensitivity to background expansion,
+initial Hubble parameter, initial fluctuation amplitude,
+initial correlation scale, and stochastic realizations.
 
 | Background | Physical wall density | Physical spectral length |
 |---|---:|---:|
@@ -248,18 +215,14 @@ The ensemble investigates sensitivity to:
 | Matter | 0.04504 ± 0.00271 | 4.38014 ± 0.22712 |
 | de Sitter | 0.03521 ± 0.00204 | 5.52914 ± 0.19630 |
 
-Uncertainties represent standard errors of the mean over
-five realizations per background.
+Uncertainties represent standard errors of the mean over five
+realizations per baseline configuration.
 
-![Statistical Ensemble Analysis](figures/53_ensemble_parameter_sensitivity.png)
+![Ensemble Parameter Sensitivity](figures/53_ensemble_parameter_sensitivity.png)
 
 ---
 
-## 8. Numerical Verification
-
-The framework is evaluated through analytical benchmarks,
-spectral refinement, energy-balance diagnostics, temporal
-convergence, spatial convergence, and finite-volume studies.
+## Numerical Verification
 
 | Verification metric | Result |
 |---|---:|
@@ -274,15 +237,14 @@ convergence, spatial convergence, and finite-volume studies.
 ![Numerical Convergence](figures/54_full_solver_convergence.png)
 
 The measured effective convergence orders are consistent with
-the intended second-order discretization for the selected
+the expected second-order discretization for the selected
 smooth-field benchmark.
 
-These results do not establish complete nonlinear defect-network
-convergence.
+They do not establish complete nonlinear defect-network convergence.
 
 ---
 
-## Computational Notebook Roadmap
+## Computational Notebooks
 
 | Notebook | Investigation |
 |---|---|
@@ -299,7 +261,7 @@ convergence.
 | 11 | Statistical ensembles |
 | 12 | Comprehensive numerical verification |
 
-[Explore the scientific notebooks](notebooks/)
+[Explore all notebooks](notebooks/)
 
 ---
 
@@ -307,34 +269,33 @@ convergence.
 
 ```
 cosmological-field-dynamics/
-|
-|-- .github/
-|-- animations/
-|-- examples/
-|-- figures/
-|-- manuscript/
-|-- notebooks/
-|-- results/
-|-- src/
-|-- tests/
-|-- pyproject.toml
-|-- README.md
-|-- LICENSE
-`-- CITATION.cff
+├── .github/
+├── animations/
+├── examples/
+├── figures/
+├── manuscript/
+├── notebooks/
+├── results/
+├── src/
+├── tests/
+├── pyproject.toml
+├── README.md
+├── LICENSE
+└── CITATION.cff
 ```
 
-### Scientific Python modules
+## Scientific Python Package
 
-| Module | Function |
+| Module | Purpose |
 |---|---|
 | potentials.py | Scalar potentials and derivatives |
-| solitons.py | Analytical topological solitons |
-| backgrounds.py | Prescribed cosmological expansion |
-| integrators.py | Canonical numerical field evolution |
-| topology.py | Geometric and topological diagnostics |
-| correlations.py | Fourier-space and real-space statistics |
+| solitons.py | Analytical soliton solutions |
+| backgrounds.py | Cosmological expansion histories |
+| integrators.py | Numerical scalar field evolution |
+| topology.py | Computational topology |
+| correlations.py | Spatial and Fourier statistics |
 | diagnostics.py | Numerical verification |
-| initial_conditions.py | Deterministic stochastic initial fields |
+| initial_conditions.py | Stochastic initial conditions |
 
 ---
 
@@ -344,17 +305,11 @@ Python 3.10 or later is required.
 
 ```bash
 git clone https://github.com/amirtheodile07/cosmological-field-dynamics.git
-
 cd cosmological-field-dynamics
-
 python -m venv .venv
-
 source .venv/bin/activate
-
 python -m pip install -e ".[dev]"
 ```
-
----
 
 ## Quick Start
 
@@ -379,43 +334,30 @@ times, fields, diagnostics = evolve_flrw(
     save_every=32
 )
 
-print(
-    maximum_energy_balance_error(diagnostics)
-)
+print(maximum_energy_balance_error(diagnostics))
 ```
 
 ---
 
 ## Reproducible Examples
 
-Run the following commands from the repository root.
-
 ```bash
 python -m examples.01_static_domain_wall
-
 python -m examples.02_cosmological_field_evolution
-
 python -m examples.03_background_comparison
-
 python -m examples.04_topological_analysis
-
 python -m examples.05_numerical_convergence
 ```
 
-See the [examples documentation](examples/README.md)
-for additional information.
-
----
+[Example documentation](examples/README.md)
 
 ## Automated Testing
-
-Execute the scientific test suite:
 
 ```bash
 python -m pytest tests/ -v
 ```
 
-Measure pure-Python statement coverage:
+Pure-Python statement coverage:
 
 ```bash
 NUMBA_DISABLE_JIT=1 python -m pytest tests/ \
@@ -423,84 +365,53 @@ NUMBA_DISABLE_JIT=1 python -m pytest tests/ \
     --cov-report=term-missing
 ```
 
-Continuous integration is configured for Python 3.11
-and Python 3.12.
+Continuous integration is configured for Python 3.11 and 3.12.
 
 ---
 
 ## Data and Reproducibility
 
-The repository contains:
-
-- Scientific computational notebooks
-- Exported numerical datasets
-- PDF and PNG scientific visualizations
-- Animated field histories
-- Reusable scientific software
-- Standalone numerical experiments
-- Automated scientific tests
-- Compiled manuscript and LaTeX source
-
-[View numerical results](results/)
-
-[View scientific figures](figures/)
-
-[View verification summary](results/61_numerical_verification_summary.txt)
-
----
+- [Numerical datasets](results/)
+- [Scientific figures](figures/)
+- [Computational notebooks](notebooks/)
+- [Standalone examples](examples/)
+- [Numerical verification summary](results/61_numerical_verification_summary.txt)
+- [Scientific manuscript](manuscript/)
 
 ## Scientific Limitations
 
-The investigation is restricted to:
+The investigation employs classical scalar fields, prescribed
+cosmological backgrounds, planar spatial reduction, periodic
+boundaries, finite resolution, and limited statistical ensembles.
 
-- Classical scalar field dynamics
-- Prescribed cosmological backgrounds
-- Planar spatial reduction
-- Periodic computational boundaries
-- Finite spatial and temporal resolution
-- Limited stochastic ensembles
-- Neglected gravitational backreaction
+Gravitational backreaction is neglected.
 
-The framework does not establish novel physical discoveries,
+The results do not establish novel physical discoveries,
 universal critical exponents, or fully converged realistic
 cosmological domain wall predictions.
 
----
-
 ## Computational Assistance
 
-AI-assisted tools contributed to code development,
-mathematical exposition, documentation, and manuscript
-preparation.
-
----
+AI-assisted tools contributed to scientific code development,
+mathematical exposition, documentation, and manuscript preparation.
 
 ## Citation
 
-If referencing this scientific software, please use the
-citation metadata in [CITATION.cff](CITATION.cff).
-
----
+Please use the scientific citation metadata provided in
+[CITATION.cff](CITATION.cff).
 
 ## Author
 
 **Amir Isaac Theodile**
 
-Applied Physics, Binghamton University
+Applied Physics | Binghamton University
 
-Research interests include:
-
-- Theoretical cosmology
-- Early-universe physics
-- Dark matter phenomenology
-- Gravitational physics
-- Nonlinear field theory
-- Computational and mathematical physics
+Research interests: theoretical cosmology, early-universe physics,
+dark matter phenomenology, gravitational physics, nonlinear field
+theory, and computational physics.
 
 [GitHub Profile](https://github.com/amirtheodile07)
 
----
-
 ## License
 
-See [LICENSE](LICENSE) for licensing information.
+See [LICENSE](LICENSE).
